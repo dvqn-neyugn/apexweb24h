@@ -539,7 +539,7 @@
       }
     };
 
-    let lang = 'vi';
+    let lang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'vi';
     function applyLang() {
       const dict = i18n[lang];
       document.documentElement.lang = lang;

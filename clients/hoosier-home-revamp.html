@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoosier Home Revamp — Danville & Central Indiana Remodeling &amp; Instant Estimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --muted: #64748b;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--navy); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .preview-bar {
+      background: #111827; color: #e5e7eb; font-size: 0.82rem; padding: 10px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .preview-bar strong { color: #fbbf24; }
+    .preview-bar a { color: #fbbf24; font-weight: 700; text-decoration: none; }
+    .preview-bar a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header & Hero */
+    header {
+      background:
+        radial-gradient(circle at 85% 10%, rgba(217, 119, 6, 0.22), transparent 42%),
+        linear-gradient(155deg, #0b1120 0%, #172554 100%);
+      color: #fff; padding: 22px 0 64px;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 22px; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--accent);
+      color: #0b1120; display: grid; place-items: center; font-weight: 800; font-size: 1rem;
+    }
+    .top-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .phone-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.9rem;
+    }
+    .phone-pill:hover { background: rgba(255,255,255,0.2); }
+
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 38px; align-items: start; }
+    .loc-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7; padding: 5px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.025em; margin-bottom: 16px;
+    }
+    .hero-copy p { color: #cbd5e1; font-size: 1.02rem; margin-bottom: 26px; max-width: 500px; }
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .trust-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 13px 14px; font-size: 0.85rem; color: #e2e8f0;
+    }
+    .trust-card strong { display: block; color: #fbbf24; font-size: 0.96rem; margin-bottom: 2px; }
+    .call-btn-lg {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #0b1120; text-decoration: none;
+      padding: 13px 22px; border-radius: 11px; font-weight: 800; font-size: 0.95rem;
+    }
+    .call-btn-lg:hover { background: #f59e0b; }
+
+    /* Interactive Estimator Card */
+    .calc-card {
+      background: var(--card); color: var(--navy); border-radius: 18px; padding: 26px;
+      box-shadow: 0 26px 60px rgba(2, 6, 23, 0.42);
+    }
+    .calc-card h2 { font-size: 1.24rem; font-weight: 800; margin-bottom: 4px; }
+    .calc-card .sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .grp { margin-bottom: 15px; }
+    .grp-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.83rem; font-weight: 700; margin-bottom: 6px; color: var(--slate);
+    }
+    select, input[type="text"], input[type="tel"] {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-family: inherit; font-size: 0.9rem; background: #fff; color: var(--navy);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tier {
+      border: 1px solid var(--border); background: #fff; border-radius: 10px;
+      padding: 9px 6px; cursor: pointer; text-align: center; font-size: 0.78rem; color: var(--slate);
+      transition: all 0.15s ease;
+    }
+    .tier strong { display: block; font-size: 0.86rem; color: var(--navy); }
+    .tier.active { border-color: var(--accent); background: #fffbeb; box-shadow: inset 0 0 0 1px var(--accent); }
+    .addons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .addon {
+      display: flex; align-items: center; gap: 7px; border: 1px solid var(--border);
+      padding: 8px 10px; border-radius: 9px; font-size: 0.8rem; cursor: pointer;
+    }
+    .estimate-banner {
+      background: var(--navy); color: #fff; border-radius: 14px; padding: 16px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin: 16px 0 14px;
+    }
+    .estimate-banner small { display: block; color: #94a3b8; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .est-price { font-size: 1.5rem; font-weight: 800; color: #fbbf24; }
+    .lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .submit-btn {
+      width: 100%; background: var(--accent); color: #0b1120; border: none;
+      padding: 13px; border-radius: 11px; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+    .submit-btn:hover { background: #f59e0b; }
+    .confirm-box {
+      display: none; margin-top: 12px; padding: 13px; border-radius: 11px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.84rem;
+    }
+    .confirm-box a { color: #047857; font-weight: 800; }
+
+    /* Sections */
+    section { padding: 62px 0; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .svc-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .svc-icon {
+      width: 42px; height: 42px; border-radius: 11px; background: #fffbeb;
+      color: var(--accent); display: grid; place-items: center; font-size: 1.25rem; margin-bottom: 14px;
+    }
+    .svc-card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 8px; }
+    .svc-card p { font-size: 0.88rem; color: var(--muted); }
+    .step-band { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .step-num { font-size: 0.8rem; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+
+    footer { background: var(--navy); color: #94a3b8; padding: 30px 0; text-align: center; font-size: 0.86rem; }
+    footer strong { color: #fff; }
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .addons, .lead-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <span>✨ <strong>Private Redesign Preview for Hoosier Home Revamp</strong> — This banner is removed before launch on your domain.</span>
+    <a href="../index.html?lang=en">Built by ApexWeb 24H — Launch in 48h ($390 one-time) →</a>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-icon">H</span>
+          <span>Hoosier Home Revamp</span>
+        </div>
+        <div class="top-cta">
+          <a href="tel:3174086341" class="phone-pill">📞 Call / Text: (317) 408-6341</a>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="loc-badge">● Serving Danville & Central Indiana &amp; Surrounding Areas</span>
+          <h1>Central Indiana Kitchen, Bath & Home Remodeling — Instant Ballpark Quote</h1>
+          <p>Serving Danville, Avon, Plainfield, and Central Indiana with honest remodeling, custom tile, and reliable home improvements.</p>
+          <div class="trust-grid">
+            <div class="trust-card"><strong>Free On-Site Quotes</strong>Clear written scope with zero surprise add-ons</div>
+            <div class="trust-card"><strong>Local &amp; Reliable</strong>Direct communication with your project lead</div>
+            <div class="trust-card"><strong>Clean Job Sites</strong>Protected floors &amp; daily end-of-day cleanup</div>
+            <div class="trust-card"><strong>Fast Scheduling</strong>Book your walkthrough directly from your phone</div>
+          </div>
+          <a href="tel:3174086341" class="call-btn-lg">📞 Call (317) 408-6341 for a Free Walkthrough</a>
+        </div>
+
+        <div class="calc-card" id="estimator">
+          <h2>Instant Remodel Cost Estimator</h2>
+          <p class="sub">Get a realistic ballpark range in 10 seconds before scheduling your free walkthrough.</p>
+
+          <div class="grp">
+            <div class="grp-label"><span>Project Type</span></div>
+            <select id="projType" onchange="recalc()">
+              <option value="bathroom">Bathroom Remodel / Tile Shower</option>
+              <option value="kitchen">Kitchen Remodel &amp; Cabinetry</option>
+              <option value="flooring">Flooring, Drywall &amp; Interior Paint</option>
+              <option value="basement">Basement / Full Room Renovation</option>
+            </select>
+          </div>
+
+          <div class="grp">
+            <div class="grp-label"><span>Estimated Space Size</span><span id="sqftLabel" style="color:var(--accent)">120 sq ft</span></div>
+            <input type="range" id="sqft" min="40" max="500" step="10" value="120" oninput="recalc()" />
+          </div>
+
+          <div class="grp">
+            <div class="grp-label"><span>Finish Level</span></div>
+            <div class="tier-grid">
+              <button type="button" class="tier" data-mult="0.82" onclick="pickTier(this)">
+                <strong>Refresh</strong>Clean update
+              </button>
+              <button type="button" class="tier active" data-mult="1.0" onclick="pickTier(this)">
+                <strong>Standard</strong>Most popular
+              </button>
+              <button type="button" class="tier" data-mult="1.38" onclick="pickTier(this)">
+                <strong>Custom</strong>High-end finishes
+              </button>
+            </div>
+          </div>
+
+          <div class="grp">
+            <div class="grp-label"><span>Optional Upgrades</span></div>
+            <div class="addons">
+              <label class="addon"><input type="checkbox" value="2200" onchange="recalc()" /> Custom tile / backsplash</label>
+              <label class="addon"><input type="checkbox" value="1800" onchange="recalc()" /> Fixtures &amp; lighting upgrade</label>
+              <label class="addon"><input type="checkbox" value="2800" onchange="recalc()" /> Vanity / countertop swap</label>
+              <label class="addon"><input type="checkbox" value="1500" onchange="recalc()" /> Subfloor / drywall repair</label>
+            </div>
+          </div>
+
+          <div class="estimate-banner">
+            <div>
+              <small>Estimated Ballpark Range</small>
+              <div class="est-price" id="estOut">$6,800 – $8,600</div>
+            </div>
+            <div style="text-align:right;font-size:0.8rem;color:#cbd5e1">
+              Typical Timeline<br /><strong id="timeOut" style="color:#fff">1–2 weeks</strong>
+            </div>
+          </div>
+
+          <form onsubmit="requestWalkthrough(event)">
+            <div class="lead-grid">
+              <input type="text" id="custName" required placeholder="Your name" />
+              <input type="tel" id="custPhone" required placeholder="Phone number" />
+            </div>
+            <button type="submit" class="submit-btn">Send Estimate &amp; Request Free Walkthrough →</button>
+            <div class="confirm-box" id="confirmBox"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>Core Services in Danville & Central Indiana</h2>
+        <p>Quality craftsmanship built to last — handled by one trusted local team from demo to final walkthrough.</p>
+      </div>
+      <div class="grid-3">
+        <div class="svc-card">
+          <div class="svc-icon">🛁</div>
+          <h3>Kitchen & Bath Remodels</h3>
+          <p>Practical, high-value upgrades designed for everyday durability and clean aesthetics.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">🏠</div>
+          <h3>Flooring & Interior Finishes</h3>
+          <p>Hardwood, LVP, tile, trim, and drywall installed with sharp lines and daily cleanup.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">🔧</div>
+          <h3>Honest Local Estimates</h3>
+          <p>No high-pressure sales pitches — just clear written quotes and solid Indiana craftsmanship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-band">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Simple 3-Step Remodeling Process</h2>
+        <p>No runaround, no vague timelines — just clear communication and solid workmanship.</p>
+      </div>
+      <div class="grid-3">
+        <div class="svc-card">
+          <div class="step-num">Step 01</div>
+          <h3>Instant Estimate &amp; Walkthrough</h3>
+          <p>Use the estimator above to get a ballpark range, then schedule a quick free in-home measurement.</p>
+        </div>
+        <div class="svc-card">
+          <div class="step-num">Step 02</div>
+          <h3>Clear Written Quote</h3>
+          <p>Receive an itemized scope, realistic start date, and straightforward pricing before work begins.</p>
+        </div>
+        <div class="svc-card">
+          <div class="step-num">Step 03</div>
+          <h3>Clean Build &amp; Final Sign-Off</h3>
+          <p>We keep your home tidy every day and walk every detail with you before final payment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Hoosier Home Revamp</strong> • Danville & Central Indiana • Phone: (317) 408-6341 • Email: hoosierhomerevamp@gmail.com</p>
+    </div>
+  </footer>
+
+  <script>
+    const CLIENT_EMAIL = "hoosierhomerevamp@gmail.com";
+    const RATES = {
+      bathroom: { base: 3400, perSqft: 38, weeks: [1, 2] },
+      kitchen:  { base: 6200, perSqft: 52, weeks: [2, 4] },
+      flooring: { base: 1400, perSqft: 14, weeks: [1, 1] },
+      basement: { base: 4800, perSqft: 32, weeks: [2, 4] }
+    };
+    let mult = 1.0;
+
+    function pickTier(btn) {
+      document.querySelectorAll('.tier').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mult = Number(btn.dataset.mult);
+      recalc();
+    }
+    function fmtUSD(n) {
+      return '$' + (Math.round(n / 100) * 100).toLocaleString('en-US');
+    }
+    function recalc() {
+      const type = document.getElementById('projType').value;
+      const sqft = Number(document.getElementById('sqft').value);
+      document.getElementById('sqftLabel').textContent = sqft + ' sq ft';
+      let addons = 0;
+      document.querySelectorAll('.addon input:checked').forEach(c => addons += Number(c.value));
+      const cfg = RATES[type];
+      const mid = (cfg.base + sqft * cfg.perSqft) * mult + addons;
+      const low = mid * 0.88;
+      const high = mid * 1.14;
+      document.getElementById('estOut').textContent = `${fmtUSD(low)} – ${fmtUSD(high)}`;
+      const wMax = sqft > 260 ? cfg.weeks[1] + 1 : cfg.weeks[1];
+      document.getElementById('timeOut').textContent = cfg.weeks[0] === wMax ? `${wMax} week` : `${cfg.weeks[0]}–${wMax} weeks`;
+    }
+    function requestWalkthrough(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const typeEl = document.getElementById('projType');
+      const proj = typeEl.options[typeEl.selectedIndex].text;
+      const sqft = document.getElementById('sqft').value;
+      const est = document.getElementById('estOut').textContent;
+      const subject = encodeURIComponent(`Free Estimate Request: ${proj} (${sqft} sq ft)`);
+      const body = encodeURIComponent(`Hi Hoosier Home Revamp,\n\nName: ${name}\nPhone: ${phone}\nProject: ${proj}\nSize: ${sqft} sq ft\nOnline Estimate Range: ${est}\n\nPlease reach out to schedule a free on-site estimate.`);
+      const mailto = `mailto:${CLIENT_EMAIL}?subject=${subject}&body=${body}`;
+      const box = document.getElementById('confirmBox');
+      box.style.display = 'block';
+      box.innerHTML = `✓ Estimate ready for <strong>${name}</strong> (${est}). <a href="${mailto}">Tap here to send straight to Hoosier Home Revamp</a> or call <strong>(317) 408-6341</strong>.`;
+    }
+    recalc();
+  </script>
+</body>
+</html>
+

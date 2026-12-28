@@ -1,5 +1,7 @@
 PLAYBOOK.md
 generate-client-demo.ps1
+leads/
+templates/
 *.log
 .DS_Store
 Thumbs.db
