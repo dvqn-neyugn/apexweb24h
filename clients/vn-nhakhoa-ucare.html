@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nha Khoa Ucare — Demo Đặt Lịch Nha Khoa / Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6; --card: #ffffff; --teal: #0f4c5c; --teal-dark: #09323d;
+      --gold: #c8a96e; --text: #1c242b; --muted: #5b6772; --border: #e6e3dc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .demo-banner {
+      background: #111827; color: #f9fafb; font-size: 0.82rem; padding: 9px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .demo-banner a { color: #fbbf24; font-weight: 700; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--teal); color: #fff; padding: 20px 0 64px;
+      background-image: radial-gradient(circle at 90% 10%, rgba(200, 169, 110, 0.22), transparent 45%);
+    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.02em; }
+    .brand span { color: var(--gold); }
+    .hotline {
+      background: rgba(255,255,255,0.12); padding: 8px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 600; color: #fff; text-decoration: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .pill {
+      display: inline-block; background: rgba(200, 169, 110, 0.2); color: #f6e1b8;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.2; margin-bottom: 16px; }
+    .hero-copy p { color: rgba(255,255,255,0.84); margin-bottom: 24px; max-width: 520px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.86rem; color: rgba(255,255,255,0.9); }
+
+    /* Booking Widget */
+    .booking-card {
+      background: var(--card); color: var(--text); border-radius: 18px;
+      padding: 26px; box-shadow: 0 24px 50px rgba(9, 50, 61, 0.25);
+    }
+    .booking-card h2 { font-size: 1.22rem; color: var(--teal); margin-bottom: 4px; }
+    .booking-card .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: var(--teal-dark); }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-family: inherit; font-size: 0.9rem; background: #fff;
+    }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot {
+      padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .slot.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-book {
+      width: 100%; margin-top: 8px; padding: 13px; border: none; border-radius: 11px;
+      background: linear-gradient(135deg, #c8a96e, #b38e4c); color: #161616;
+      font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-book:hover { filter: brightness(1.05); }
+    .confirm-box {
+      display: none; margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 0.86rem; color: #065f46;
+    }
+    .copy-btn {
+      margin-top: 8px; background: var(--teal); color: #fff; border: none;
+      padding: 7px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* Services */
+    section { padding: 60px 0; }
+    .sec-title { text-align: center; margin-bottom: 34px; }
+    .sec-title h2 { font-size: 1.85rem; color: var(--teal); margin-bottom: 8px; }
+    .sec-title p { color: var(--muted); }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .svc {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .svc-price { font-size: 1.25rem; font-weight: 800; color: var(--teal); }
+    .svc p { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .svc button {
+      align-self: flex-start; background: transparent; border: 1px solid var(--teal);
+      color: var(--teal); padding: 7px 14px; border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    .svc button:hover { background: var(--teal); color: #fff; }
+    footer { background: var(--teal-dark); color: rgba(255,255,255,0.75); padding: 28px 0; text-align: center; font-size: 0.86rem; }
+    @media (max-width: 860px) { .hero-grid, .svc-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span>✨ <strong>BẢN DEMO RIÊNG CHO Nha Khoa Ucare:</strong> Có thể đổi thành tên, logo &amp; bảng giá phòng khám của bạn trong 24h.</span>
+    <a href="../index.html">← Quay lại trang dịch vụ ApexWeb 24H</a>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand" id="clinicBrand">NHA KHOA UCARE</div>
+        <a href="#book" class="hotline">📞 Hotline: 0932 092 702 • Mở cửa 8:00–20:00</a>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="pill">★ 4.9/5 từ 1.240+ khách hàng đánh giá</span>
+          <h1>Chăm Sóc Nụ Cười Chuẩn Quốc Tế — Đặt Lịch Trong 30 Giây</h1>
+          <p>Đội ngũ bác sĩ chuyên khoa trên 12 năm kinh nghiệm, bảng giá niêm yết minh bạch trước khi thực hiện và bảo hành điện tử chính hãng.</p>
+          <div class="trust-row">
+            <span>✓ Khám &amp; chụp phim tư vấn miễn phí</span>
+            <span>✓ Không chờ đợi khi đặt lịch online</span>
+            <span>✓ Trả góp 0% lãi suất</span>
+          </div>
+        </div>
+
+        <div class="booking-card" id="book">
+          <h2>Đặt Lịch Hẹn Ưu Tiên</h2>
+          <p class="sub">Chọn dịch vụ &amp; khung giờ — nhận xác nhận ngay qua Zalo/SMS</p>
+          <form onsubmit="submitBooking(event)">
+            <div class="field">
+              <label>Dịch vụ quan tâm</label>
+              <select id="service">
+                <option value="Lấy cao răng & Khám tổng quát (300.000đ)">Lấy cao răng &amp; Khám tổng quát (300.000đ)</option>
+                <option value="Tẩy trắng răng Laser (1.500.000đ)">Tẩy trắng răng Laser (1.500.000đ)</option>
+                <option value="Bọc răng sứ thẩm mỹ (Từ 3.500.000đ/răng)">Bọc răng sứ thẩm mỹ (Từ 3.500.000đ/răng)</option>
+                <option value="Niềng răng trong suốt / Mắc cài (Tư vấn 0đ)">Niềng răng trong suốt / Mắc cài (Tư vấn 0đ)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Ngày khám dự kiến</label>
+              <input type="date" id="date" required />
+            </div>
+            <div class="field">
+              <label>Khung giờ trống</label>
+              <div class="slots" id="slotGroup">
+                <button type="button" class="slot active" onclick="pickSlot(this)">09:00</button>
+                <button type="button" class="slot" onclick="pickSlot(this)">10:30</button>
+                <button type="button" class="slot" onclick="pickSlot(this)">14:00</button>
+                <button type="button" class="slot" onclick="pickSlot(this)">15:30</button>
+                <button type="button" class="slot" onclick="pickSlot(this)">17:00</button>
+                <button type="button" class="slot" onclick="pickSlot(this)">18:30</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Họ tên &amp; Số điện thoại</label>
+              <input type="text" id="cust" required placeholder="VD: Anh Minh — 0912 345 678" />
+            </div>
+            <button type="submit" class="btn-book">Xác Nhận Giữ Lịch Ưu Tiên →</button>
+            <div class="confirm-box" id="confirmBox"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="sec-title">
+        <h2>Bảng Giá Minh Bạch — Không Phát Sinh</h2>
+        <p>Bấm chọn nhanh dịch vụ để tự động điền vào khung đặt lịch phía trên.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc">
+          <h3>Khám &amp; Lấy Cao Răng Siêu Âm</h3>
+          <div class="svc-price">300.000đ</div>
+          <p>Làm sạch mảng bám không ê buốt, đánh bóng men răng và kiểm tra sâu răng tổng quát.</p>
+          <button onclick="selectSvc('Lấy cao răng & Khám tổng quát (300.000đ)')">Chọn lịch dịch vụ này</button>
+        </div>
+        <div class="svc">
+          <h3>Tẩy Trắng Răng Laser Thế Hệ Mới</h3>
+          <div class="svc-price">1.500.000đ</div>
+          <p>Bật 3–5 tông sáng ngay sau 45 phút, kèm gel chống ê buốt bảo vệ nướu chuẩn Châu Âu.</p>
+          <button onclick="selectSvc('Tẩy trắng răng Laser (1.500.000đ)')">Chọn lịch dịch vụ này</button>
+        </div>
+        <div class="svc">
+          <h3>Răng Sứ Thẩm Mỹ Bảo Hành 10 Năm</h3>
+          <div class="svc-price">Từ 3.500.000đ</div>
+          <p>Thiết kế nụ cười 3D xem trước kết quả, phôi sứ chính hãng Đức/Mỹ có thẻ bảo hành.</p>
+          <button onclick="selectSvc('Bọc răng sứ thẩm mỹ (Từ 3.500.000đ/răng)')">Chọn lịch dịch vụ này</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Nha Khoa Ucare (Bản Demo) • 487B Nguyễn Đình Chiểu, Q.3, TP.HCM • Hotline: 0932 092 702</div>
+  </footer>
+
+  <script>
+    const dateInput = document.getElementById('date');
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    dateInput.value = tomorrow;
+    let selectedSlot = '09:00';
+
+    function pickSlot(btn) {
+      document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      selectedSlot = btn.textContent;
+    }
+    function selectSvc(val) {
+      document.getElementById('service').value = val;
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+    function submitBooking(e) {
+      e.preventDefault();
+      const svc = document.getElementById('service').value;
+      const dt = document.getElementById('date').value;
+      const cust = document.getElementById('cust').value.trim();
+      const summary = `[ĐẶT LỊCH KHÁM] Khách: ${cust} | Dịch vụ: ${svc} | Thời gian: ${selectedSlot} ngày ${dt}`;
+      const box = document.getElementById('confirmBox');
+      box.style.display = 'block';
+      box.innerHTML = `<strong>✓ Đã tạo phiếu giữ lịch!</strong><br/>${summary}<br/><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText('${summary.replace(/'/g, "\\'")}');this.textContent='✓ Đã sao chép gửi Zalo!'">Sao chép gửi Zalo lễ tân</button>`;
+    }
+  </script>
+</body>
+</html>
+

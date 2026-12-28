@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alo Sửa Nhà (Tuệ Quân) — Demo Máy Tính Báo Giá Thi Công / Nội Thất</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0f172a; --orange: #ea580c; --bg: #f8fafc; --border: #e2e8f0; --muted: #64748b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--navy); line-height: 1.6; }
+    .demo-banner {
+      background: #111827; color: #f9fafb; font-size: 0.82rem; padding: 9px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .demo-banner a { color: #fbbf24; font-weight: 700; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--navy); color: #fff; padding: 24px 0 54px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: #fb923c; }
+    .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 36px; align-items: start; }
+    h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); line-height: 1.18; margin-bottom: 16px; }
+    .hero p { color: #cbd5e1; margin-bottom: 22px; }
+    .badges { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .b-item { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); padding: 12px; border-radius: 12px; font-size: 0.85rem; }
+    .b-item strong { display: block; color: #fb923c; font-size: 1.05rem; }
+
+    /* Calculator */
+    .calc-card {
+      background: #fff; color: var(--navy); border-radius: 18px; padding: 26px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35);
+    }
+    .calc-card h2 { font-size: 1.2rem; margin-bottom: 4px; }
+    .calc-card .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 18px; }
+    .grp { margin-bottom: 16px; }
+    label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--orange); cursor: pointer; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tier {
+      border: 1px solid var(--border); background: #fff; border-radius: 10px;
+      padding: 10px 8px; cursor: pointer; text-align: center; font-size: 0.82rem;
+    }
+    .tier strong { display: block; font-size: 0.9rem; }
+    .tier.active { border-color: var(--orange); background: #fff7ed; color: #9a3412; }
+    .addons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .addon {
+      display: flex; align-items: center; gap: 8px; border: 1px solid var(--border);
+      padding: 9px 10px; border-radius: 9px; font-size: 0.83rem; cursor: pointer;
+    }
+    .estimate-box {
+      background: #0f172a; color: #fff; border-radius: 14px; padding: 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin: 18px 0 14px;
+    }
+    .estimate-box small { display: block; color: #94a3b8; font-size: 0.78rem; }
+    .estimate-val { font-size: 1.45rem; font-weight: 800; color: #fb923c; }
+    .lead-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .lead-row input {
+      padding: 12px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 0.9rem;
+    }
+    .btn-orange {
+      background: var(--orange); color: #fff; border: none; padding: 12px 18px;
+      border-radius: 10px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-orange:hover { filter: brightness(1.06); }
+    .quote-ok {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.84rem;
+    }
+    section { padding: 52px 0; }
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .proj { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .proj-badge { font-size: 0.75rem; font-weight: 700; color: var(--orange); text-transform: uppercase; }
+    .proj h3 { font-size: 1.05rem; margin: 6px 0; }
+    .proj p { font-size: 0.86rem; color: var(--muted); }
+    footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 24px 0; font-size: 0.85rem; }
+    @media (max-width: 860px) { .hero, .proj-grid, .addons, .lead-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span>✨ <strong>BẢN DEMO RIÊNG CHO Alo Sửa Nhà (Tuệ Quân):</strong> Máy tính dự toán giúp lọc khách hàng chất lượng ngay trên web.</span>
+    <a href="../index.html">← Quay lại trang dịch vụ ApexWeb 24H</a>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">ALO SỬA NHÀ (TUỆ QUÂN)</div>
+        <div style="font-size:0.88rem;color:#cbd5e1">📞 Khảo sát tận nơi miễn phí: 0913 992 248</div>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>Cải Tạo &amp; Thi Công Nội Thất Trọn Gói — Biết Ngay Chi Phí Trong 10 Giây</h1>
+          <p>Cam kết hợp đồng trọn gói không phát sinh, đúng tiến độ và bảo hành kết cấu 5 năm. Trải nghiệm công cụ ước tính ngân sách bên cạnh trước khi đặt lịch kỹ sư khảo sát.</p>
+          <div class="badges">
+            <div class="b-item"><strong>340+</strong>Công trình bàn giao đúng hạn</div>
+            <div class="b-item"><strong>5 Năm</strong>Bảo hành kỹ thuật bằng văn bản</div>
+            <div class="b-item"><strong>0% Phát Sinh</strong>Bóc tách vật tư minh bạch</div>
+            <div class="b-item"><strong>24 Giờ</strong>Có mặt đo đạc &amp; lên layout</div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <h2>🧮 Máy Tính Dự Toán Chi Phí Tức Thì</h2>
+          <p class="sub">Kéo diện tích và chọn tiêu chuẩn vật liệu để nhận mức giá tham khảo ngay</p>
+
+          <div class="grp">
+            <label><span>Diện tích thi công</span><span id="areaLabel" style="color:var(--orange)">65 m²</span></label>
+            <input type="range" id="area" min="20" max="250" step="5" value="65" oninput="recalc()" />
+          </div>
+
+          <div class="grp">
+            <label><span>Gói tiêu chuẩn vật tư</span></label>
+            <div class="tier-grid">
+              <button type="button" class="tier" data-rate="2800000" onclick="pickTier(this)">
+                <strong>Tiêu chuẩn</strong>2.8tr / m²
+              </button>
+              <button type="button" class="tier active" data-rate="4200000" onclick="pickTier(this)">
+                <strong>Cao cấp</strong>4.2tr / m²
+              </button>
+              <button type="button" class="tier" data-rate="6000000" onclick="pickTier(this)">
+                <strong>Luxury</strong>6.0tr / m²
+              </button>
+            </div>
+          </div>
+
+          <div class="grp">
+            <label><span>Hạng mục bổ sung</span></label>
+            <div class="addons">
+              <label class="addon"><input type="checkbox" value="18000000" onchange="recalc()" /> Tủ bếp trọn bộ (+18tr)</label>
+              <label class="addon"><input type="checkbox" value="12000000" onchange="recalc()" /> Hệ thống điện thông minh (+12tr)</label>
+              <label class="addon"><input type="checkbox" value="9500000" onchange="recalc()" /> Trần thạch cao &amp; đèn LED (+9.5tr)</label>
+              <label class="addon"><input type="checkbox" value="15000000" onchange="recalc()" /> Cải tạo WC &amp; chống thấm (+15tr)</label>
+            </div>
+          </div>
+
+          <div class="estimate-box">
+            <div>
+              <small>ƯỚC TÍNH CHI PHÍ TRỌN GÓI</small>
+              <div class="estimate-val" id="estOut">259 – 287 triệu</div>
+            </div>
+            <div style="text-align:right;font-size:0.8rem;color:#cbd5e1">
+              Tiến độ dự kiến:<br /><strong id="daysOut" style="color:#fff">22–28 ngày</strong>
+            </div>
+          </div>
+
+          <form class="lead-row" onsubmit="sendQuote(event)">
+            <input type="text" id="phone" required placeholder="Nhập SĐT / Zalo nhận bản bóc tách chi tiết..." />
+            <button type="submit" class="btn-orange">Nhận Báo Giá Chi Tiết</button>
+          </form>
+          <div class="quote-ok" id="quoteOk"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2 style="text-align:center;margin-bottom:28px;">Công Trình Vừa Bàn Giao</h2>
+      <div class="proj-grid">
+        <div class="proj">
+          <div class="proj-badge">Căn hộ 72m² • 21 ngày</div>
+          <h3>Vinhomes Grand Park — Phong cách Japandi</h3>
+          <p>Trọn gói nội thất gỗ An Cường chống ẩm, bàn giao sớm 2 ngày, chi phí 265 triệu.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-badge">Nhà phố 120m² • 35 ngày</div>
+          <h3>Cải tạo toàn bộ tầng trệt &amp; bếp Quận 7</h3>
+          <p>Đập thông phòng khách bếp, xử lý chống thấm và đi mới toàn bộ hệ thống điện âm.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-badge">Văn phòng 95m² • 14 ngày</div>
+          <h3>Showroom &amp; Văn phòng Tech Cầu Giấy</h3>
+          <p>Thi công vách kính cách âm, quầy lễ tân đá nhân tạo và hệ chiếu sáng tiêu chuẩn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Alo Sửa Nhà (Tuệ Quân) (Bản Demo) • Thiết kế &amp; Thi công trọn gói</footer>
+
+  <script>
+    let rate = 4200000;
+    function pickTier(btn) {
+      document.querySelectorAll('.tier').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      rate = Number(btn.dataset.rate);
+      recalc();
+    }
+    function recalc() {
+      const area = Number(document.getElementById('area').value);
+      document.getElementById('areaLabel').textContent = area + ' m²';
+      let extras = 0;
+      document.querySelectorAll('.addon input:checked').forEach(c => extras += Number(c.value));
+      const base = area * rate + extras;
+      const low = Math.round((base * 0.95) / 1000000);
+      const high = Math.round((base * 1.06) / 1000000);
+      document.getElementById('estOut').textContent = `${low} – ${high} triệu`;
+      const daysLow = Math.max(10, Math.round(area * 0.32));
+      document.getElementById('daysOut').textContent = `${daysLow}–${daysLow + 7} ngày`;
+    }
+    function sendQuote(e) {
+      e.preventDefault();
+      const ph = document.getElementById('phone').value.trim();
+      const area = document.getElementById('area').value;
+      const est = document.getElementById('estOut').textContent;
+      const ok = document.getElementById('quoteOk');
+      ok.style.display = 'block';
+      ok.innerHTML = `✓ Đã ghi nhận yêu cầu cho <strong>${ph}</strong> (${area}m² • Dự toán: ${est}). Kỹ sư sẽ gửi file PDF dự toán &amp; liên hệ trong 15 phút!`;
+    }
+    recalc();
+  </script>
+</body>
+</html>
+

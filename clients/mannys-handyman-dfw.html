@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manny's Handyman Service — Rockwall & Dallas, TX Handyman & Light Remodeling &amp; Instant Estimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #f59e0b;
+      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --muted: #64748b; --ink: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .preview-bar {
+      background: #111827; color: #e5e7eb; font-size: 0.82rem; padding: 10px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .preview-bar strong, .preview-bar a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: linear-gradient(150deg, var(--primary) 0%, #090d16 100%);
+      color: #fff; padding: 22px 0 64px;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 20px; margin-bottom: 38px; border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .brand { font-size: 1.18rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--accent);
+      color: #090d16; display: grid; place-items: center; font-weight: 800;
+    }
+    .phone-pill {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 36px; align-items: start; }
+    .loc-badge {
+      display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: #fde68a; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.16; margin-bottom: 16px; }
+    .hero-copy p { color: #cbd5e1; margin-bottom: 24px; max-width: 500px; }
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .trust-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.84rem; color: #e2e8f0;
+    }
+    .trust-card strong { display: block; color: var(--accent); font-size: 0.95rem; }
+    .call-btn {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #090d16;
+      text-decoration: none; padding: 13px 22px; border-radius: 11px; font-weight: 800; font-size: 0.95rem;
+    }
+    .calc-card {
+      background: #fff; color: var(--ink); border-radius: 18px; padding: 26px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.35);
+    }
+    .calc-card h2 { font-size: 1.22rem; font-weight: 800; margin-bottom: 4px; }
+    .calc-card .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 18px; }
+    .grp { margin-bottom: 14px; }
+    .grp-label { display: flex; justify-content: space-between; font-size: 0.83rem; font-weight: 700; margin-bottom: 6px; }
+    select, input[type="text"], input[type="tel"] {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      font-family: inherit; font-size: 0.9rem; background: #fff;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tier {
+      border: 1px solid var(--border); background: #fff; border-radius: 10px;
+      padding: 9px 6px; cursor: pointer; text-align: center; font-size: 0.78rem;
+    }
+    .tier strong { display: block; font-size: 0.86rem; }
+    .tier.active { border-color: var(--accent); background: #fffbeb; box-shadow: inset 0 0 0 1px var(--accent); }
+    .estimate-banner {
+      background: #0f172a; color: #fff; border-radius: 14px; padding: 16px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 16px 0 14px;
+    }
+    .estimate-banner small { display: block; color: #94a3b8; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .est-price { font-size: 1.5rem; font-weight: 800; color: #fbbf24; }
+    .lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .submit-btn {
+      width: 100%; background: var(--accent); color: #090d16; border: none;
+      padding: 13px; border-radius: 11px; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+    .confirm-box {
+      display: none; margin-top: 12px; padding: 13px; border-radius: 11px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.84rem;
+    }
+    .confirm-box a { color: #047857; font-weight: 800; }
+    section { padding: 58px 0; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 34px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .svc-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .svc-card h3 { font-size: 1.06rem; margin-bottom: 8px; }
+    .svc-card p { font-size: 0.88rem; color: var(--muted); }
+    footer { background: #0f172a; color: #94a3b8; padding: 28px 0; text-align: center; font-size: 0.86rem; }
+    footer strong { color: #fff; }
+    @media (max-width: 860px) { .hero-grid, .grid-3, .lead-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <span>✨ <strong>Private Redesign Preview for Manny's Handyman Service</strong> — Removed automatically before launch.</span>
+    <a href="../index.html?lang=en">Built by ApexWeb 24H — Launch in 48h ($390 one-time) →</a>
+  </div>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand"><span class="brand-icon">M</span><span>Manny's Handyman Service</span></div>
+        <a href="tel:4694291641" class="phone-pill">📞 Call / Text: (469) 429-1641</a>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="loc-badge">● Serving Rockwall & Dallas, TX &amp; Nearby Communities</span>
+          <h1>Rockwall & DFW Handyman, Drywall, Paint & Flooring — 10-Second Estimate</h1>
+          <p>Dependable home repairs and room refreshes across Rockwall, Wylie, Heath, Rowlett, and Fate — done right the first time.</p>
+          <div class="trust-grid">
+            <div class="trust-card"><strong>Free On-Site Quotes</strong>Itemized written pricing with no surprises</div>
+            <div class="trust-card"><strong>Fast Turnaround</strong>Clear start date &amp; dependable local crew</div>
+            <div class="trust-card"><strong>Clean Prep &amp; Finish</strong>Protected property and spotless cleanup</div>
+            <div class="trust-card"><strong>Mobile-First Booking</strong>Request an exact quote in 10 seconds</div>
+          </div>
+          <a href="tel:4694291641" class="call-btn">📞 Call (469) 429-1641 for Your Free Estimate</a>
+        </div>
+
+        <div class="calc-card">
+          <h2>Instant Home Project Estimator</h2>
+          <p class="sub">Slide your project size to get an instant ballpark estimate for Rockwall & Dallas, TX.</p>
+          <div class="grp">
+            <div class="grp-label"><span>Service Needed</span></div>
+            <select id="svcType" onchange="recalc()">
+              <option value="opt1">Drywall Repair & Interior Painting</option>
+              <option value="opt2">LVP / Laminate Flooring Install</option>
+              <option value="opt3">Bathroom / Room Refresh Bundle</option>
+            </select>
+          </div>
+          <div class="grp">
+            <div class="grp-label"><span>Estimated Area</span><span id="sizeLabel" style="color:var(--accent)">450 sq ft</span></div>
+            <input type="range" id="sizeRange" min="100" max="1800" step="50" value="450" oninput="recalc()" />
+          </div>
+          <div class="grp">
+            <div class="grp-label"><span>Finish / Material Grade</span></div>
+            <div class="tier-grid">
+              <button type="button" class="tier" data-mult="0.85" onclick="pickTier(this)"><strong>Standard</strong>Value</button>
+              <button type="button" class="tier active" data-mult="1.0" onclick="pickTier(this)"><strong>Pro Grade</strong>Recommended</button>
+              <button type="button" class="tier" data-mult="1.32" onclick="pickTier(this)"><strong>Premium</strong>Top finish</button>
+            </div>
+          </div>
+          <div class="estimate-banner">
+            <div>
+              <small>Instant Ballpark Estimate</small>
+              <div class="est-price" id="estOut">$0 – $0</div>
+            </div>
+            <div style="text-align:right;font-size:0.8rem;color:#cbd5e1">Est. Crew Time<br /><strong id="timeOut" style="color:#fff">2–4 days</strong></div>
+          </div>
+          <form onsubmit="sendReq(event)">
+            <div class="lead-grid">
+              <input type="text" id="cName" required placeholder="Your name" />
+              <input type="tel" id="cPhone" required placeholder="Phone number" />
+            </div>
+            <button type="submit" class="submit-btn">Send Estimate &amp; Request Free Quote →</button>
+            <div class="confirm-box" id="confirmBox"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>Trusted Handyman & Light Remodeling in Rockwall & Dallas, TX</h2>
+        <p>Built on repeat referrals, honest communication, and clean workmanship.</p>
+      </div>
+      <div class="grid-3">
+        <div class="svc-card"><h3>Drywall & Interior Paint</h3><p>Seamless patches, texture matching, trim paint, and crisp room refreshes.</p></div>
+        <div class="svc-card"><h3>Flooring & Carpentry</h3><p>LVP planks, baseboards, door replacements, and clean finish carpentry.</p></div>
+        <div class="svc-card"><h3>Reliable DFW Punch-Lists</h3><p>On-time arrivals, fair flat-rate quotes, and clean work around your home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container"><strong>Manny's Handyman Service</strong> • Rockwall & Dallas, TX • (469) 429-1641 • mannythehandyman94@gmail.com</div>
+  </footer>
+
+  <script>
+    const CLIENT_EMAIL = "mannythehandyman94@gmail.com";
+    const RATES = {
+      opt1: { base: 450, rate: 2.6, days: "1–2 days" },
+      opt2: { base: 650, rate: 5.5, days: "1–3 days" },
+      opt3: { base: 1200, rate: 12.0, days: "2–4 days" }
+    };
+    let mult = 1.0;
+    function pickTier(btn) {
+      document.querySelectorAll('.tier').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mult = Number(btn.dataset.mult);
+      recalc();
+    }
+    function fmtUSD(n) { return '$' + (Math.round(n / 50) * 50).toLocaleString('en-US'); }
+    function recalc() {
+      const k = document.getElementById('svcType').value;
+      const sz = Number(document.getElementById('sizeRange').value);
+      document.getElementById('sizeLabel').textContent = sz.toLocaleString('en-US') + ' sq ft';
+      const cfg = RATES[k];
+      const mid = (cfg.base + sz * cfg.rate) * mult;
+      document.getElementById('estOut').textContent = `${fmtUSD(mid * 0.88)} – ${fmtUSD(mid * 1.15)}`;
+      document.getElementById('timeOut').textContent = cfg.days;
+    }
+    function sendReq(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const sel = document.getElementById('svcType');
+      const svc = sel.options[sel.selectedIndex].text;
+      const sz = document.getElementById('sizeRange').value;
+      const est = document.getElementById('estOut').textContent;
+      const subj = encodeURIComponent(`Free Quote Request: ${svc} (${sz} sq ft)`);
+      const body = encodeURIComponent(`Hi Manny's Handyman Service,\n\nName: ${name}\nPhone: ${phone}\nService: ${svc}\nArea: ${sz} sq ft\nOnline Ballpark: ${est}\n\nPlease contact me for an exact free quote.`);
+      const box = document.getElementById('confirmBox');
+      box.style.display = 'block';
+      box.innerHTML = `✓ Quote summary ready for <strong>${name}</strong> (${est}). <a href="mailto:${CLIENT_EMAIL}?subject=${subj}&body=${body}">Tap here to send straight to Manny's Handyman Service</a> or call <strong>(469) 429-1641</strong>.`;
+    }
+    recalc();
+  </script>
+</body>
+</html>
+
