@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mộc Roastery &amp; Kitchen — Demo Menu Đặt Món Trực Tiếp 0% Phí Sàn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --espresso: #1c1917; --cream: #fffbeb; --terra: #c2410c; --card: #ffffff; --border: #e7e5e4; --muted: #78716c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: #faf8f5; color: var(--espresso); padding-bottom: 90px; }
+    .demo-banner {
+      background: #111827; color: #f9fafb; font-size: 0.82rem; padding: 9px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .demo-banner a { color: #fbbf24; font-weight: 700; text-decoration: none; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+    header {
+      background: linear-gradient(135deg, #1c1917, #431407); color: #fff; padding: 36px 0 42px;
+    }
+    .shop-meta { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-bottom: 6px; }
+    .open-pill { display: inline-block; background: #10b981; color: #052e16; font-weight: 800; font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .promo { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 10px 14px; border-radius: 12px; font-size: 0.86rem; }
+
+    .tabs { display: flex; gap: 10px; padding: 22px 0 14px; overflow-x: auto; }
+    .tab {
+      border: 1px solid var(--border); background: #fff; padding: 8px 16px; border-radius: 999px;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+    }
+    .tab.active { background: var(--terra); color: #fff; border-color: var(--terra); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; justify-content: space-between; gap: 14px; align-items: center;
+    }
+    .item h3 { font-size: 1rem; margin-bottom: 4px; }
+    .item p { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+    .item-price { font-weight: 800; color: var(--terra); font-size: 1rem; }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .q-btn {
+      width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border);
+      background: #fff; font-weight: 800; cursor: pointer; font-size: 1rem;
+    }
+    .q-btn.add { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+    .q-val { min-width: 18px; text-align: center; font-weight: 700; }
+
+    /* Sticky Cart Bar */
+    .cart-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--espresso); color: #fff;
+      padding: 14px 20px; border-top: 2px solid var(--terra); z-index: 40;
+    }
+    .cart-inner {
+      max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .btn-order {
+      background: var(--terra); color: #fff; border: none; padding: 11px 22px;
+      border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.92rem;
+    }
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 60;
+      place-items: center; padding: 16px;
+    }
+    .modal {
+      background: #fff; color: var(--espresso); border-radius: 18px; max-width: 460px; width: 100%; padding: 24px;
+    }
+    .modal h2 { margin-bottom: 10px; font-size: 1.2rem; }
+    .modal textarea {
+      width: 100%; height: 130px; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-family: inherit; font-size: 0.88rem; margin: 10px 0 14px;
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn-sec { background: #e7e5e4; color: #1c1917; border: none; padding: 10px 16px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+    @media (max-width: 720px) { .menu-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span>✨ <strong>DEMO MẪU #3 (Quán Ăn / Café / Shop):</strong> Đặt món trực tiếp gửi Zalo — tiết kiệm 25% chiết khấu app giao hàng.</span>
+    <a href="../index.html">← Quay lại trang dịch vụ ApexWeb 24H</a>
+  </div>
+
+  <header>
+    <div class="container shop-meta">
+      <div>
+        <span class="open-pill">● ĐANG MỞ CỬA • GIAO TRONG 20 PHÚT</span>
+        <h1>Mộc Roastery &amp; Kitchen</h1>
+        <p style="color:#d6d3d1">Cà phê rang mộc thủ công &amp; bữa sáng nóng hổi — Đặt trực tiếp rẻ hơn 20% so với app!</p>
+      </div>
+      <div class="promo">🎁 <strong>Freeship 3km</strong> cho đơn đặt trực tiếp từ 120.000đ</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab active" onclick="filterMenu('all', this)">Tất cả</button>
+      <button class="tab" onclick="filterMenu('coffee', this)">Cà phê &amp; Trà</button>
+      <button class="tab" onclick="filterMenu('food', this)">Đồ ăn &amp; Bánh</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div>
+        <span id="cartCount" style="color:#fdba74;font-weight:700">0 món</span> •
+        <strong id="cartTotal" style="font-size:1.15rem">0đ</strong>
+      </div>
+      <button class="btn-order" onclick="openCheckout()">Gửi Đơn Qua Zalo / WhatsApp →</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h2>Đơn Hàng Của Bạn Đã Sẵn Sàng</h2>
+      <p style="font-size:0.86rem;color:var(--muted)">Sao chép nội dung bên dưới gửi thẳng vào Zalo/Messenger quán để xác nhận giao ngay:</p>
+      <textarea id="orderText" readonly></textarea>
+      <div class="modal-actions">
+        <button class="btn-sec" onclick="document.getElementById('modalBg').style.display='none'">Đóng</button>
+        <button class="btn-order" onclick="copyOrder(this)">Sao Chép Đơn Hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 1, cat: 'coffee', name: 'Cà Phê Muối Kem Béo', desc: 'Robusta rang mộc phin đậm kết hợp lớp kem muối mịn.', price: 39000 },
+      { id: 2, cat: 'coffee', name: 'Cold Brew Cam Sả', desc: 'Ủ lạnh 18 giờ thanh mát, thơm nhẹ cam vàng & sả tươi.', price: 45000 },
+      { id: 3, cat: 'coffee', name: 'Trà Đào Cam Sả Mộc', desc: 'Trà đen ủ lá thật, đào giòn và mật ong nguyên chất.', price: 42000 },
+      { id: 4, cat: 'coffee', name: 'Bạc Xỉu 3 Tầng', desc: 'Vị ngọt dịu, ít đắng, cân bằng sữa tươi và cà phê.', price: 35000 },
+      { id: 5, cat: 'food', name: 'Bánh Mì Chảo Đặc Biệt', desc: 'Pate tự làm, trứng ốp la, xúc xích và sốt tiêu đen nóng.', price: 59000 },
+      { id: 6, cat: 'food', name: 'Croissant Bơ Pháp Nướng Giòn', desc: 'Nướng mới mỗi sáng bằng bơ Anchor béo thơm.', price: 38000 }
+    ];
+    const cart = {};
+    let currentCat = 'all';
+
+    function fmt(n) { return n.toLocaleString('vi-VN') + 'đ'; }
+    function render() {
+      const grid = document.getElementById('menuGrid');
+      const list = currentCat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === currentCat);
+      grid.innerHTML = list.map(i => `
+        <div class="item">
+          <div>
+            <h3>${i.name}</h3>
+            <p>${i.desc}</p>
+            <div class="item-price">${fmt(i.price)}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button class="q-btn" onclick="chg(${i.id},-1)">−</button>
+            <span class="q-val">${cart[i.id] || 0}</span>
+            <button class="q-btn add" onclick="chg(${i.id},1)">+</button>
+          </div>
+        </div>
+      `).join('');
+      let cnt = 0, tot = 0;
+      ITEMS.forEach(i => { const q = cart[i.id] || 0; cnt += q; tot += q * i.price; });
+      document.getElementById('cartCount').textContent = cnt + ' món';
+      document.getElementById('cartTotal').textContent = fmt(tot);
+    }
+    function chg(id, d) {
+      cart[id] = Math.max(0, (cart[id] || 0) + d);
+      render();
+    }
+    function filterMenu(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+    function openCheckout() {
+      const lines = [];
+      let tot = 0;
+      ITEMS.forEach(i => {
+        const q = cart[i.id] || 0;
+        if (q > 0) { lines.push(`- ${q}x ${i.name}: ${fmt(q * i.price)}`); tot += q * i.price; }
+      });
+      if (!lines.length) { alert('Hãy chọn ít nhất 1 món trước nhé!'); return; }
+      document.getElementById('orderText').value =
+        `[ĐƠN ĐẶT TRỰC TIẾP - MỘC ROASTERY]\n${lines.join('\n')}\nTổng tạm tính: ${fmt(tot)}\nĐịa chỉ giao / SĐT: (Điền tại đây)`;
+      document.getElementById('modalBg').style.display = 'grid';
+    }
+    function copyOrder(btn) {
+      navigator.clipboard.writeText(document.getElementById('orderText').value);
+      btn.textContent = '✓ Đã sao chép!';
+      setTimeout(() => btn.textContent = 'Sao Chép Đơn Hàng', 1800);
+    }
+    render();
+  </script>
+</body>
+</html>

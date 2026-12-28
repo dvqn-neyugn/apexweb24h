@@ -1,0 +1,5 @@
+PLAYBOOK.md
+generate-client-demo.ps1
+*.log
+.DS_Store
+Thumbs.db

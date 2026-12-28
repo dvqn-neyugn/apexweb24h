@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexWeb 24H — Website Chuyển Đổi & Tự Động Hóa Cho Doanh Nghiệp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #12151f;
+      --surface-2: #181c29;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f9;
+      --muted: #98a2b3;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(245, 158, 11, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 10, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .logo {
+      font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: grid; place-items: center; color: #090a0f; font-weight: 800; font-size: 0.95rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 12px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .lang-toggle:hover { border-color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 11px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090a0f; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.22);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-ghost {
+      background: var(--surface); border-color: var(--border); color: var(--text);
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.28); background: var(--surface-2); }
+
+    /* Hero */
+    .hero { padding: 84px 0 64px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fbbf24; font-size: 0.82rem; font-weight: 600; margin-bottom: 22px;
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 20px;
+    }
+    .highlight {
+      background: linear-gradient(90deg, #fbbf24, #fb923c);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.18rem);
+      max-width: 650px; margin: 0 auto 34px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 48px; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      max-width: 760px; margin: 0 auto;
+    }
+    .metric {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 16px;
+    }
+    .metric strong { display: block; font-size: 1.45rem; font-weight: 800; color: #fff; }
+    .metric span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .section-eyebrow {
+      color: var(--accent); font-weight: 700; font-size: 0.82rem;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .section-head p { color: var(--muted); }
+
+    /* Demo Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(245, 158, 11, 0.45); }
+    .demo-preview {
+      height: 170px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .demo-1 { background: linear-gradient(135deg, #0f4c5c, #132a3e); }
+    .demo-2 { background: linear-gradient(135deg, #1e293b, #431407); }
+    .demo-3 { background: linear-gradient(135deg, #292524, #7c2d12); }
+    .demo-tag {
+      align-self: flex-start; font-size: 0.74rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #fff;
+    }
+    .demo-mock-ui {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px; padding: 12px; font-size: 0.8rem; color: rgba(255,255,255,0.92);
+      backdrop-filter: blur(6px);
+    }
+    .card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .card-body h3 { font-size: 1.15rem; font-weight: 700; }
+    .card-body p { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .pill {
+      font-size: 0.75rem; padding: 4px 9px; border-radius: 7px;
+      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+    }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .step-num {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--accent-soft); color: #fbbf24; font-weight: 800;
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .step h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .step p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Pricing */
+    .pricing-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 18px;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--surface) 40%);
+    }
+    .popular-tag {
+      position: absolute; top: -12px; right: 20px;
+      background: var(--accent); color: #090a0f; font-size: 0.75rem; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .price { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+    .price small { font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .price-list li { font-size: 0.9rem; color: #d1d5db; display: flex; gap: 9px; align-items: flex-start; }
+    .check { color: var(--emerald); font-weight: 800; }
+
+    /* Contact / CTA box */
+    .cta-box {
+      background: linear-gradient(135deg, #161b29, #1f1712);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 22px; padding: 44px 28px; text-align: center;
+    }
+    .cta-box h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 12px; }
+    .cta-box p { color: var(--muted); max-width: 580px; margin: 0 auto 26px; }
+    .quick-form {
+      max-width: 560px; margin: 0 auto; display: grid; gap: 12px; text-align: left;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    input, select {
+      width: 100%; padding: 13px 14px; border-radius: 11px;
+      border: 1px solid var(--border); background: #0c0e14; color: var(--text);
+      font-family: inherit; font-size: 0.92rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .result-msg {
+      display: none; margin-top: 12px; padding: 14px; border-radius: 11px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0; font-size: 0.9rem;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+    }
+
+    @media (max-width: 880px) {
+      .grid-3, .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .metrics { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">A</span>
+        <span id="brandTitle">ApexWeb 24H</span>
+      </a>
+      <div class="nav-links">
+        <a href="#demos" data-i18n="nav_demos">Mẫu Demo Sống</a>
+        <a href="#process" data-i18n="nav_process">Quy Trình 0 Rủi Ro</a>
+        <a href="#pricing" data-i18n="nav_pricing">Bảng Giá</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN / VI</button>
+        <a href="#contact" class="btn btn-primary" data-i18n="nav_cta">Nhận Demo Miễn Phí</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span data-i18n="hero_badge">Xem trước bản Demo mang tên doanh nghiệp của bạn — Hoàn toàn miễn phí</span>
+      </div>
+      <h1 data-i18n-html="hero_title">
+        Website Chốt Khách &amp; Đặt Lịch Tự Động.<br /><span class="highlight">Giao Trọn Gói Trong 24–48 Giờ.</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Không cần trả tiền trước. Chúng tôi dựng sẵn bản mẫu mang đúng tên thương hiệu và dịch vụ của bạn — hài lòng mới thanh toán, không phí duy trì hosting hàng tháng.
+      </p>
+      <div class="hero-cta">
+        <a href="#demos" class="btn btn-primary" data-i18n="cta_demos">Xem 3 Mẫu Demo Tương Tác</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="cta_request">Yêu Cầu Bản Demo Miễn Phí</a>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <strong>24–48h</strong>
+          <span data-i18n="m1">Thời gian hoàn thiện &amp; lên sóng</span>
+        </div>
+        <div class="metric">
+          <strong>0đ / $0</strong>
+          <span data-i18n="m2">Chi phí hosting hàng tháng (Static Edge)</span>
+        </div>
+        <div class="metric">
+          <strong>100%</strong>
+          <span data-i18n="m3">Xem Demo ưng ý rồi mới đặt cọc</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="demos">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow" data-i18n="demos_eye">SẢN PHẨM THỰC TẾ — BẤM ĐỂ TRẢI NGHIỆM</div>
+        <h2 data-i18n="demos_h2">3 Mẫu Website Chuyển Đổi Cao Đang Bán Chạy Nhất</h2>
+        <p data-i18n="demos_p">Mỗi mẫu đều có sẵn công cụ tương tác thật (đặt lịch, máy tính báo giá, giỏ hàng gửi thẳng Zalo/WhatsApp) giúp biến người xem thành khách mua hàng ngay lập tức.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="demo-preview demo-1">
+            <span class="demo-tag" data-i18n="d1_tag">Nha Khoa • Spa • Phòng Khám</span>
+            <div class="demo-mock-ui" data-i18n="d1_mock">📅 Đặt lịch chọn bác sĩ &amp; khung giờ trống → Gửi thẳng Zalo/WhatsApp</div>
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="d1_title">Lumière Dental &amp; Aesthetic</h3>
+            <p data-i18n="d1_desc">Giao diện y khoa cao cấp tăng độ tin cậy, tích hợp bảng giá dịch vụ minh bạch và hệ thống đặt lịch hẹn tự động không tốn phí phần mềm hàng tháng.</p>
+            <div class="feature-pills">
+              <span class="pill" data-i18n="d1_f1">Đặt lịch tức thì</span>
+              <span class="pill" data-i18n="d1_f2">Chuẩn mobile 100%</span>
+              <span class="pill">SEO Local</span>
+            </div>
+            <a href="./demos/dental-spa.html" class="btn btn-primary" data-i18n="open_demo">Mở Demo Tương Tác →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="demo-preview demo-2">
+            <span class="demo-tag" data-i18n="d2_tag">Nội Thất • Sửa Nhà • Thầu Xây Dựng</span>
+            <div class="demo-mock-ui" data-i18n="d2_mock">🧮 Máy tính báo giá dự toán theo m² → Thu lead chất lượng tự động</div>
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="d2_title">BuildCraft Studio &amp; Renovation</h3>
+            <p data-i18n="d2_desc">Khách hàng tự kéo diện tích &amp; chọn hạng mục để nhận báo giá dự kiến trong 10 giây, lọc sẵn khách hàng nghiêm túc trước khi bạn gọi lại chốt hợp đồng.</p>
+            <div class="feature-pills">
+              <span class="pill" data-i18n="d2_f1">Máy tính báo giá</span>
+              <span class="pill" data-i18n="d2_f2">Portfolio trước/sau</span>
+              <span class="pill" data-i18n="d2_f3">Chốt lead nhanh</span>
+            </div>
+            <a href="./demos/local-service.html" class="btn btn-primary" data-i18n="open_demo">Mở Demo Tương Tác →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="demo-preview demo-3">
+            <span class="demo-tag" data-i18n="d3_tag">Quán Ăn • Café • Cửa Hàng</span>
+            <div class="demo-mock-ui" data-i18n="d3_mock">🛒 Menu điện tử + Giỏ hàng gửi đơn trực tiếp — Tiết kiệm 25% phí app</div>
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="d3_title">Mộc Roastery &amp; Kitchen</h3>
+            <p data-i18n="d3_desc">Khách quét QR hoặc bấm link đặt món trực tiếp qua Zalo/WhatsApp không qua trung gian, giúp chủ quán giữ trọn 100% doanh thu và dữ liệu khách quen.</p>
+            <div class="feature-pills">
+              <span class="pill" data-i18n="d3_f1">Giỏ hàng 1 chạm</span>
+              <span class="pill" data-i18n="d3_f2">0% chiết khấu sàn</span>
+              <span class="pill" data-i18n="d3_f3">QR tại bàn</span>
+            </div>
+            <a href="./demos/fnb-shop.html" class="btn btn-primary" data-i18n="open_demo">Mở Demo Tương Tác →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow" data-i18n="proc_eye">QUY TRÌNH KHÔNG RỦI RO</div>
+        <h2 data-i18n="proc_h2">3 Bước Để Website Của Bạn Lên Sóng Trong 48 Giờ</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3 data-i18n="s1_t">Nhận Demo Miễn Phí Mang Tên Bạn</h3>
+          <p data-i18n="s1_p">Gửi tên doanh nghiệp, ngành nghề và link Facebook/Google Maps. Trong vòng 6 giờ chúng tôi gửi link bản mẫu hoàn chỉnh để bạn trải nghiệm trên điện thoại.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3 data-i18n="s2_t">Chỉnh Sửa Theo Ý Bạn &amp; Đặt Cọc</h3>
+          <p data-i18n="s2_p">Hài lòng mới thanh toán cọc 50%. Chúng tôi cập nhật ảnh thật, bảng giá, nút Zalo/WhatsApp/Messenger và tối ưu tốc độ tải dưới 1 giây.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3 data-i18n="s3_t">Bàn Giao Toàn Quyền &amp; Gắn Tên Miền</h3>
+          <p data-i18n="s3_p">Kết nối tên miền riêng, cài SSL bảo mật miễn phí trọn đời, bàn giao mã nguồn sạch — không bị khóa chặt vào phí thuê bao hàng tháng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow" data-i18n="price_eye">BẢNG GIÁ MINH BẠCH — TRẢ 1 LẦN</div>
+        <h2 data-i18n="price_h2">Đầu Tư Một Lần, Sở Hữu Trọn Đời</h2>
+        <p data-i18n="price_p">Không chi phí ẩn. Miễn phí lưu trữ tốc độ cao (trừ phí tên miền riêng nếu bạn mua).</p>
+      </div>
+      <div class="grid-3">
+        <div class="pricing-card">
+          <div>
+            <h3 data-i18n="p1_name">Gói Khởi Động (Landing Page)</h3>
+            <p style="color:var(--muted);font-size:0.88rem" data-i18n="p1_sub">Phù hợp shop, dịch vụ cá nhân, chạy quảng cáo</p>
+          </div>
+          <div class="price" id="price1">1.900.000đ <small>/ trọn gói</small></div>
+          <ul class="price-list">
+            <li><span class="check">✓</span><span data-i18n="p1_l1">1 trang giới thiệu &amp; bán hàng tối ưu mobile</span></li>
+            <li><span class="check">✓</span><span data-i18n="p1_l2">Nút gọi nhanh, Zalo / WhatsApp / Messenger</span></li>
+            <li><span class="check">✓</span><span data-i18n="p1_l3">Tốc độ tải siêu nhanh &amp; chuẩn SEO cơ bản</span></li>
+            <li><span class="check">✓</span><span data-i18n="p1_l4">Bàn giao trong 24 giờ, hỗ trợ gắn tên miền</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost" data-i18n="choose_plan">Nhận Demo Cho Gói Này</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <span class="popular-tag" data-i18n="popular">PHỔ BIẾN NHẤT</span>
+          <div>
+            <h3 data-i18n="p2_name">Gói Chuyển Đổi (Tương Tác + Đặt Lịch)</h3>
+            <p style="color:var(--muted);font-size:0.88rem" data-i18n="p2_sub">Phù hợp nha khoa, spa, nội thất, quán ăn, SME</p>
+          </div>
+          <div class="price" id="price2">3.500.000đ <small>/ trọn gói</small></div>
+          <ul class="price-list">
+            <li><span class="check">✓</span><span data-i18n="p2_l1">Thiết kế độc quyền theo nhận diện thương hiệu</span></li>
+            <li><span class="check">✓</span><span data-i18n="p2_l2">Tích hợp đặt lịch / máy tính báo giá / giỏ hàng</span></li>
+            <li><span class="check">✓</span><span data-i18n="p2_l3">Đẩy thông tin khách tự động về Zalo / Email / Sheet</span></li>
+            <li><span class="check">✓</span><span data-i18n="p2_l4">Bàn giao trong 48 giờ + 30 ngày chỉnh sửa miễn phí</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" data-i18n="choose_plan">Nhận Demo Cho Gói Này</a>
+        </div>
+
+        <div class="pricing-card">
+          <div>
+            <h3 data-i18n="p3_name">Gói Tự Động Hóa &amp; Web App Riêng</h3>
+            <p style="color:var(--muted);font-size:0.88rem" data-i18n="p3_sub">Công cụ quản lý, báo giá, tự động hóa quy trình</p>
+          </div>
+          <div class="price" id="price3">6.900.000đ+ <small>/ dự án</small></div>
+          <ul class="price-list">
+            <li><span class="check">✓</span><span data-i18n="p3_l1">Website đa trang + công cụ nội bộ / AI chatbot</span></li>
+            <li><span class="check">✓</span><span data-i18n="p3_l2">Tự động hóa Google Sheets, Email, báo cáo doanh thu</span></li>
+            <li><span class="check">✓</span><span data-i18n="p3_l3">Tối ưu SEO Local Google Maps &amp; đo lường chuyển đổi</span></li>
+            <li><span class="check">✓</span><span data-i18n="p3_l4">Bàn giao mã nguồn đầy đủ + tài liệu vận hành</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost" data-i18n="choose_plan">Nhận Tư Vấn &amp; Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2 data-i18n="cta_h2">Nhận Bản Demo Website Miễn Phí Trong Hôm Nay</h2>
+        <p data-i18n="cta_p">Điền thông tin doanh nghiệp bên dưới — chúng tôi sẽ gửi bạn đường link bản mẫu sống để xem trực tiếp trên điện thoại, hoàn toàn không ràng buộc.</p>
+        <form class="quick-form" onsubmit="handleLead(event)">
+          <div class="form-row">
+            <input type="text" id="bizName" required placeholder="Tên doanh nghiệp / cửa hàng của bạn" />
+            <input type="text" id="bizContact" required placeholder="Zalo / WhatsApp / Email nhận link Demo" />
+          </div>
+          <select id="bizType">
+            <option value="Nha khoa / Spa / Phòng khám">Nha khoa / Spa / Phòng khám</option>
+            <option value="Nội thất / Xây dựng / Sửa chữa">Nội thất / Xây dựng / Sửa chữa (Home Services)</option>
+            <option value="Quán ăn / Café / Shop bán lẻ">Quán ăn / Café / Shop bán lẻ</option>
+            <option value="Doanh nghiệp B2B / Tool tự động hóa">Doanh nghiệp B2B / Tool tự động hóa</option>
+          </select>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;" data-i18n="submit_btn">
+            Tạo Yêu Cầu Demo Miễn Phí →
+          </button>
+          <div class="result-msg" id="leadResult"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 ApexWeb 24H — High-Conversion Websites &amp; Business Automation • Contact: <a href="mailto:neyugn.q@proton.me" style="color:#fbbf24;text-decoration:underline;">neyugn.q@proton.me</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // === CẤU HÌNH NHANH: Đổi thông tin liên hệ của bạn tại đây ===
+    const AGENCY_CONFIG = {
+      brandName: "ApexWeb 24H",
+      email: "neyugn.q@proton.me",
+      zaloOrWhatsApp: ""
+    };
+
+    const i18n = {
+      vi: {
+        nav_demos: "Mẫu Demo Sống", nav_process: "Quy Trình 0 Rủi Ro", nav_pricing: "Bảng Giá", nav_cta: "Nhận Demo Miễn Phí",
+        hero_badge: "Xem trước bản Demo mang tên doanh nghiệp của bạn — Hoàn toàn miễn phí",
+        hero_title: 'Website Chốt Khách &amp; Đặt Lịch Tự Động.<br /><span class="highlight">Giao Trọn Gói Trong 24–48 Giờ.</span>',
+        hero_sub: "Không cần trả tiền trước. Chúng tôi dựng sẵn bản mẫu mang đúng tên thương hiệu và dịch vụ của bạn — hài lòng mới thanh toán, không phí duy trì hosting hàng tháng.",
+        cta_demos: "Xem 3 Mẫu Demo Tương Tác", cta_request: "Yêu Cầu Bản Demo Miễn Phí",
+        m1: "Thời gian hoàn thiện & lên sóng", m2: "Chi phí hosting hàng tháng (Static Edge)", m3: "Xem Demo ưng ý rồi mới đặt cọc",
+        demos_eye: "SẢN PHẨM THỰC TẾ — BẤM ĐỂ TRẢI NGHIỆM", demos_h2: "3 Mẫu Website Chuyển Đổi Cao Đang Bán Chạy Nhất",
+        demos_p: "Mỗi mẫu đều có sẵn công cụ tương tác thật (đặt lịch, máy tính báo giá, giỏ hàng gửi thẳng Zalo/WhatsApp) giúp biến người xem thành khách mua hàng ngay lập tức.",
+        d1_tag: "Nha Khoa • Spa • Phòng Khám", d1_mock: "📅 Đặt lịch chọn bác sĩ & khung giờ trống → Gửi thẳng Zalo/WhatsApp",
+        d1_title: "Lumière Dental & Aesthetic", d1_desc: "Giao diện y khoa cao cấp tăng độ tin cậy, tích hợp bảng giá dịch vụ minh bạch và hệ thống đặt lịch hẹn tự động không tốn phí phần mềm hàng tháng.",
+        d1_f1: "Đặt lịch tức thì", d1_f2: "Chuẩn mobile 100%",
+        d2_tag: "Nội Thất • Sửa Nhà • Thầu Xây Dựng", d2_mock: "🧮 Máy tính báo giá dự toán theo m² → Thu lead chất lượng tự động",
+        d2_title: "BuildCraft Studio & Renovation", d2_desc: "Khách hàng tự kéo diện tích & chọn hạng mục để nhận báo giá dự kiến trong 10 giây, lọc sẵn khách hàng nghiêm túc trước khi bạn gọi lại chốt hợp đồng.",
+        d2_f1: "Máy tính báo giá", d2_f2: "Portfolio trước/sau", d2_f3: "Chốt lead nhanh",
+        d3_tag: "Quán Ăn • Café • Cửa Hàng", d3_mock: "🛒 Menu điện tử + Giỏ hàng gửi đơn trực tiếp — Tiết kiệm 25% phí app",
+        d3_title: "Mộc Roastery & Kitchen", d3_desc: "Khách quét QR hoặc bấm link đặt món trực tiếp qua Zalo/WhatsApp không qua trung gian, giúp chủ quán giữ trọn 100% doanh thu và dữ liệu khách quen.",
+        d3_f1: "Giỏ hàng 1 chạm", d3_f2: "0% chiết khấu sàn", d3_f3: "QR tại bàn",
+        open_demo: "Mở Demo Tương Tác →",
+        proc_eye: "QUY TRÌNH KHÔNG RỦI RO", proc_h2: "3 Bước Để Website Của Bạn Lên Sóng Trong 48 Giờ",
+        s1_t: "Nhận Demo Miễn Phí Mang Tên Bạn", s1_p: "Gửi tên doanh nghiệp, ngành nghề và link Facebook/Google Maps. Trong vòng 6 giờ chúng tôi gửi link bản mẫu hoàn chỉnh để bạn trải nghiệm trên điện thoại.",
+        s2_t: "Chỉnh Sửa Theo Ý Bạn & Đặt Cọc", s2_p: "Hài lòng mới thanh toán cọc 50%. Chúng tôi cập nhật ảnh thật, bảng giá, nút Zalo/WhatsApp/Messenger và tối ưu tốc độ tải dưới 1 giây.",
+        s3_t: "Bàn Giao Toàn Quyền & Gắn Tên Miền", s3_p: "Kết nối tên miền riêng, cài SSL bảo mật miễn phí trọn đời, bàn giao mã nguồn sạch — không bị khóa chặt vào phí thuê bao hàng tháng.",
+        price_eye: "BẢNG GIÁ MINH BẠCH — TRẢ 1 LẦN", price_h2: "Đầu Tư Một Lần, Sở Hữu Trọn Đời", price_p: "Không chi phí ẩn. Miễn phí lưu trữ tốc độ cao (trừ phí tên miền riêng nếu bạn mua).",
+        p1_name: "Gói Khởi Động (Landing Page)", p1_sub: "Phù hợp shop, dịch vụ cá nhân, chạy quảng cáo",
+        p1_l1: "1 trang giới thiệu & bán hàng tối ưu mobile", p1_l2: "Nút gọi nhanh, Zalo / WhatsApp / Messenger", p1_l3: "Tốc độ tải siêu nhanh & chuẩn SEO cơ bản", p1_l4: "Bàn giao trong 24 giờ, hỗ trợ gắn tên miền",
+        popular: "PHỔ BIẾN NHẤT",
+        p2_name: "Gói Chuyển Đổi (Tương Tác + Đặt Lịch)", p2_sub: "Phù hợp nha khoa, spa, nội thất, quán ăn, SME",
+        p2_l1: "Thiết kế độc quyền theo nhận diện thương hiệu", p2_l2: "Tích hợp đặt lịch / máy tính báo giá / giỏ hàng", p2_l3: "Đẩy thông tin khách tự động về Zalo / Email / Sheet", p2_l4: "Bàn giao trong 48 giờ + 30 ngày chỉnh sửa miễn phí",
+        p3_name: "Gói Tự Động Hóa & Web App Riêng", p3_sub: "Công cụ quản lý, báo giá, tự động hóa quy trình",
+        p3_l1: "Website đa trang + công cụ nội bộ / AI chatbot", p3_l2: "Tự động hóa Google Sheets, Email, báo cáo doanh thu", p3_l3: "Tối ưu SEO Local Google Maps & đo lường chuyển đổi", p3_l4: "Bàn giao mã nguồn đầy đủ + tài liệu vận hành",
+        choose_plan: "Nhận Demo Cho Gói Này",
+        cta_h2: "Nhận Bản Demo Website Miễn Phí Trong Hôm Nay", cta_p: "Điền thông tin doanh nghiệp bên dưới — chúng tôi sẽ gửi bạn đường link bản mẫu sống để xem trực tiếp trên điện thoại, hoàn toàn không ràng buộc.",
+        submit_btn: "Tạo Yêu Cầu Demo Miễn Phí →",
+        prices: ['1.900.000đ <small>/ trọn gói</small>', '3.500.000đ <small>/ trọn gói</small>', '6.900.000đ+ <small>/ dự án</small>']
+      },
+      en: {
+        nav_demos: "Live Demos", nav_process: "Zero-Risk Process", nav_pricing: "Pricing", nav_cta: "Get Free Demo",
+        hero_badge: "Preview a custom live demo built for your business first — 100% Free",
+        hero_title: 'High-Converting Websites &amp; Booking Tools.<br /><span class="highlight">Delivered Live in 24–48 Hours.</span>',
+        hero_sub: "Zero upfront payment. We build a working prototype featuring your brand, services, and instant lead capture — you only pay if you love it. Zero monthly hosting bloat.",
+        cta_demos: "Try 3 Interactive Demos", cta_request: "Request Your Free Demo",
+        m1: "Turnaround from brief to live site", m2: "Monthly static edge hosting cost", m3: "Preview working demo before paying",
+        demos_eye: "REAL INTERACTIVE WORK — CLICK TO TEST", demos_h2: "3 Proven Local-Business Websites That Convert Visitors Into Calls",
+        demos_p: "Every build includes real conversion tools (instant appointment booking, quote calculators, or commission-free ordering) engineered for mobile speed.",
+        d1_tag: "Dental • Med-Spa • Clinics", d1_mock: "📅 Pick service & time slot → Sends structured booking to WhatsApp/Email",
+        d1_title: "Lumière Dental & Aesthetic", d1_desc: "High-trust clinical design with transparent pricing and instant online appointment booking — no $100/mo SaaS lock-in.",
+        d1_f1: "Instant Booking", d1_f2: "Mobile-First UX",
+        d2_tag: "Contractors • Remodeling • HVAC", d2_mock: "🧮 Interactive project estimator → Captures pre-qualified homeowner leads",
+        d2_title: "BuildCraft Studio & Renovation", d2_desc: "Homeowners adjust square footage and scope to see an instant ballpark estimate in 10 seconds, sending qualified quote requests straight to your phone.",
+        d2_f1: "Quote Calculator", d2_f2: "Project Showcase", d2_f3: "Lead Qualification",
+        d3_tag: "Restaurants • Cafés • Local Shops", d3_mock: "🛒 Digital menu + 1-tap direct ordering — Stop paying 25% delivery app fees",
+        d3_title: "Mộc Roastery & Kitchen", d3_desc: "Customers browse menu items and send pickup/delivery orders straight to your WhatsApp or phone — keep 100% of every order.",
+        d3_f1: "1-Tap Cart", d3_f2: "0% App Commission", d3_f3: "Table QR Ready",
+        open_demo: "Launch Live Demo →",
+        proc_eye: "ZERO-RISK WORKFLOW", proc_h2: "How We Take You Live in 48 Hours",
+        s1_t: "Get Your Custom Demo First", s1_p: "Send your business name and current site/Google Maps link. Within 6 hours you receive a live link to test on your own phone.",
+        s2_t: "Approve & Tailor to Your Brand", s2_p: "Love it? Pay a 50% deposit and we swap in your photos, pricing, WhatsApp/call buttons, and local SEO metadata.",
+        s3_t: "Full Ownership & Launch", s3_p: "We connect your custom domain, enable free SSL, and hand over clean source code — zero forced monthly retainers.",
+        price_eye: "TRANSPARENT ONE-TIME PRICING", price_h2: "Pay Once. Own It Forever.", price_p: "No hidden monthly software traps. Lightning-fast global edge hosting included.",
+        p1_name: "Starter Launch Page", p1_sub: "Ideal for solo pros, local trades & ad campaigns",
+        p1_l1: "Mobile-first conversion landing page", p1_l2: "Click-to-call, WhatsApp & lead capture form", p1_l3: "Sub-second load speed & local SEO tags", p1_l4: "24-hour delivery + custom domain setup",
+        popular: "MOST POPULAR",
+        p2_name: "Conversion Engine (Interactive)", p2_sub: "Ideal for clinics, contractors, salons & cafés",
+        p2_l1: "Bespoke design matched to your brand", p2_l2: "Interactive booking, quote calculator, or menu cart", p2_l3: "Instant lead forwarding to WhatsApp / Email / Sheets", p2_l4: "48-hour delivery + 30 days of free tweaks",
+        p3_name: "Custom Web App & Automation", p3_sub: "Internal calculators, AI tools & workflow automation",
+        p3_l1: "Multi-page web app or custom client portal", p3_l2: "Automated Google Sheets, Email & CRM pipelines", p3_l3: "Conversion tracking & Google Business optimization", p3_l4: "Full source ownership + handover docs",
+        choose_plan: "Request Demo for This Plan",
+        cta_h2: "Get Your Free Custom Prototype Today", cta_p: "Drop your business details below and we will prepare a live clickable preview tailored to your brand — zero obligation.",
+        submit_btn: "Generate Free Demo Request →",
+        prices: ['$290 <small>one-time</small>', '$490 <small>one-time</small>', '$990+ <small>per project</small>']
+      }
+    };
+
+    let lang = 'vi';
+    function applyLang() {
+      const dict = i18n[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const k = el.getAttribute('data-i18n-html');
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      document.getElementById('price1').innerHTML = dict.prices[0];
+      document.getElementById('price2').innerHTML = dict.prices[1];
+      document.getElementById('price3').innerHTML = dict.prices[2];
+      document.getElementById('langBtn').textContent = lang === 'vi' ? '🌐 English (USD)' : '🌐 Tiếng Việt (VND)';
+    }
+    function toggleLang() {
+      lang = lang === 'vi' ? 'en' : 'vi';
+      applyLang();
+    }
+    function handleLead(e) {
+      e.preventDefault();
+      const biz = document.getElementById('bizName').value.trim();
+      const contact = document.getElementById('bizContact').value.trim();
+      const type = document.getElementById('bizType').value;
+      const subject = encodeURIComponent(`[Free Demo Request] ${biz} (${type})`);
+      const body = encodeURIComponent(`Business: ${biz}\nCategory: ${type}\nContact: ${contact}\nRequest: Free custom website demo.`);
+      const mailto = `mailto:${AGENCY_CONFIG.email}?subject=${subject}&body=${body}`;
+      const res = document.getElementById('leadResult');
+      res.style.display = 'block';
+      res.innerHTML = lang === 'vi'
+        ? `✓ Đã tạo yêu cầu cho <strong>${biz}</strong>. <a href="${mailto}" style="text-decoration:underline;color:#fff;font-weight:700">Bấm vào đây để gửi ngay qua Email</a> (hoặc liên hệ trực tiếp: ${AGENCY_CONFIG.email}).`
+        : `✓ Request ready for <strong>${biz}</strong>. <a href="${mailto}" style="text-decoration:underline;color:#fff;font-weight:700">Click here to send via Email</a> (or email ${AGENCY_CONFIG.email} directly).`;
+    }
+    applyLang();
+  </script>
+</body>
+</html>
