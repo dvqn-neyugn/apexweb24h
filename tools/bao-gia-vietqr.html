@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Giá Pro + Tự Động Sinh Mã VietQR Chuyển Khoản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0f172a; --teal: #0f766e; --gold: #d97706; --bg: #f1f5f9; --border: #cbd5e1; --muted: #64748b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--navy); line-height: 1.55; }
+    .bar {
+      background: var(--navy); color: #fff; padding: 13px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .bar-title { font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .tag { background: #10b981; color: #052e16; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    .btn { border: none; padding: 9px 14px; border-radius: 9px; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .btn-primary { background: #f59e0b; color: #0f172a; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 7px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; }
+
+    .wrap { max-width: 1260px; margin: 22px auto; padding: 0 16px; display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .panel h3 { font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--teal); margin: 12px 0 8px; }
+    .panel h3:first-child { margin-top: 0; }
+    .fld { margin-bottom: 9px; }
+    .fld label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.85rem; }
+    .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .sheet { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 34px 38px; box-shadow: 0 12px 30px rgba(15,23,42,0.08); }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--teal); padding-bottom: 18px; margin-bottom: 20px; gap: 16px; }
+    .shop-name { font-size: 1.45rem; font-weight: 800; color: var(--navy); }
+    .shop-meta { font-size: 0.84rem; color: var(--muted); white-space: pre-line; margin-top: 4px; }
+    .doc-box { text-align: right; }
+    .doc-box h1 { font-size: 1.55rem; color: var(--teal); font-weight: 800; }
+    .doc-box div { font-size: 0.84rem; color: #475569; }
+
+    .cust-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .cust-box small { display: block; font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    th { background: var(--teal); color: #fff; padding: 9px 8px; font-size: 0.78rem; text-align: left; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 7px 6px; font-size: 0.86rem; }
+    td input { border-color: transparent; background: transparent; padding: 4px 6px; }
+    td input:hover, td input:focus { border-color: var(--border); background: #fff; outline: none; }
+    .num { text-align: right; }
+
+    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px; align-items: start; }
+    .qr-card {
+      border: 2px dashed #0f766e; border-radius: 12px; padding: 14px; background: #f0fdfa;
+      display: flex; gap: 14px; align-items: center;
+    }
+    .qr-card img { width: 126px; height: 126px; border-radius: 8px; background: #fff; border: 1px solid #ccfbf1; object-fit: contain; }
+    .qr-info { font-size: 0.82rem; color: #115e59; }
+    .qr-info strong { display: block; font-size: 0.92rem; color: #0f172a; margin-bottom: 4px; }
+
+    .totals { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+    .trow { display: flex; justify-content: space-between; padding: 9px 14px; font-size: 0.88rem; border-bottom: 1px solid #e2e8f0; }
+    .trow.grand { background: var(--navy); color: #fff; font-weight: 800; font-size: 1.02rem; }
+    .trow.dep { background: #fffbeb; color: #92400e; font-weight: 800; border-bottom: none; }
+
+    .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+    .sig strong { display: block; color: var(--navy); margin-bottom: 50px; }
+
+    @media (max-width: 940px) { .wrap, .bottom-grid { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .wrap { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .sheet { border: none; box-shadow: none; padding: 0; }
+      th, .trow.grand, .trow.dep, .qr-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="background:#10b981;color:#052e16;text-align:center;padding:7px 14px;font-size:0.82rem;font-weight:700;">⚡ Công cụ miễn phí bởi ApexWeb 24H — Muốn mua trọn bộ file gốc + 3 mẫu web 0đ hosting (199k) hoặc làm web riêng? <a href="../index.html" style="color:#052e16;text-decoration:underline;margin-left:6px">Xem ngay →</a></div>
+  <div class="bar no-print">
+    <div class="bar-title">
+      <span>Báo Giá Pro + Tự Động Sinh Mã VietQR</span>
+      <span class="tag">0Đ PHÍ THÁNG</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="copyZaloText()">📋 Copy gửi Zalo</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨 Xuất PDF / In A4</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="panel no-print">
+      <h3>1. Thông tin đơn vị của bạn</h3>
+      <div class="fld"><label>Tên Công ty / Cửa hàng</label><input id="sBiz" value="ApexWeb 24H — Thiết Kế Web &amp; Giải Pháp Số" oninput="sync()" /></div>
+      <div class="fld"><label>Hotline / Địa chỉ / Email</label><textarea id="sMeta" rows="2" oninput="sync()">Email: neyugn.q@proton.me • Website: apexweb24h
+Hỗ trợ 24/7 — Bàn giao nhanh trong 24–48 giờ</textarea></div>
+
+      <h3>2. Thông tin khách hàng</h3>
+      <div class="r2">
+        <div class="fld"><label>Loại phiếu</label><select id="sType" onchange="sync()"><option>BẢNG BÁO GIÁ</option><option>ĐỀ NGHỊ THANH TOÁN</option><option>HÓA ĐƠN BÁN HÀNG</option></select></div>
+        <div class="fld"><label>Mã số phiếu</label><input id="sCode" value="BG-2027-01" oninput="sync()" /></div>
+      </div>
+      <div class="fld"><label>Tên khách hàng / Doanh nghiệp</label><input id="sCust" value="Phòng Khám Nha Khoa ABC" oninput="sync()" /></div>
+      <div class="fld"><label>SĐT / Địa chỉ khách</label><input id="sCustInfo" value="0909 123 456 • Quận 1, TP.HCM" oninput="sync()" /></div>
+
+      <h3>3. Cấu hình VietQR tự động (Điền STK của bạn)</h3>
+      <div class="r2">
+        <div class="fld">
+          <label>Ngân hàng</label>
+          <select id="sBank" onchange="updateQR()">
+            <option value="VCB">Vietcombank (VCB)</option>
+            <option value="TCB">Techcombank (TCB)</option>
+            <option value="MB">MB Bank (MB)</option>
+            <option value="BIDV">BIDV</option>
+            <option value="ICB">VietinBank</option>
+            <option value="ACB">ACB</option>
+            <option value="VPB">VPBank</option>
+            <option value="TPB">TPBank</option>
+            <option value="STB">Sacombank</option>
+          </select>
+        </div>
+        <div class="fld"><label>Số tài khoản</label><input id="sAcc" value="0123456789" oninput="updateQR()" /></div>
+      </div>
+      <div class="fld"><label>Tên chủ tài khoản (không dấu)</label><input id="sAccName" value="NGUYEN VAN A" oninput="updateQR()" /></div>
+      <div class="r2">
+        <div class="fld"><label>VAT (%)</label><input type="number" id="sVat" value="0" min="0" oninput="recalc()" /></div>
+        <div class="fld"><label>Cọc trước (%)</label><input type="number" id="sDep" value="50" min="0" max="100" oninput="recalc()" /></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn-sm" onclick="preset('web')">Mẫu Web</button>
+        <button class="btn-sm" onclick="preset('noithat')">Mẫu Nội thất</button>
+        <button class="btn-sm" onclick="preset('nhakhoa')">Mẫu Nha khoa</button>
+      </div>
+    </aside>
+
+    <main class="sheet">
+      <div class="head">
+        <div>
+          <div class="shop-name" id="oBiz"></div>
+          <div class="shop-meta" id="oMeta"></div>
+        </div>
+        <div class="doc-box">
+          <h1 id="oType">BẢNG BÁO GIÁ</h1>
+          <div>Mã phiếu: <strong id="oCode"></strong></div>
+          <div>Ngày lập: <span id="oDate"></span></div>
+        </div>
+      </div>
+
+      <div class="cust-box">
+        <div>
+          <small>Kính gửi khách hàng</small>
+          <strong id="oCust"></strong> — <span id="oCustInfo" style="color:#475569;font-size:0.88rem"></span>
+        </div>
+        <div>
+          <small>Hiệu lực báo giá</small>
+          <strong>07 ngày kể từ ngày lập</strong>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:46%">Hạng mục công việc / Sản phẩm</th>
+            <th style="width:10%" class="num">SL</th>
+            <th style="width:12%">ĐVT</th>
+            <th style="width:16%" class="num">Đơn giá (đ)</th>
+            <th style="width:16%" class="num">Thành tiền</th>
+            <th class="no-print" style="width:28px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <button class="btn-sm no-print" onclick="addRow()">+ Thêm dòng hạng mục</button>
+
+      <div class="bottom-grid">
+        <div class="qr-card">
+          <img id="qrImg" alt="Mã VietQR thanh toán tự động" />
+          <div class="qr-info">
+            <strong>Quét mã VietQR thanh toán cọc</strong>
+            Ngân hàng: <b id="oBank"></b><br />
+            STK: <b id="oAcc"></b><br />
+            Chủ TK: <b id="oAccName"></b><br />
+            Số tiền QR: <b id="oQrAmt" style="color:#b45309"></b><br />
+            Nội dung: <b id="oQrNote"></b>
+          </div>
+        </div>
+
+        <div class="totals">
+          <div class="trow"><span>Tạm tính</span><strong id="oSub">0đ</strong></div>
+          <div class="trow"><span>Thuế VAT (<span id="oVatP">0</span>%)</span><span id="oVat">0đ</span></div>
+          <div class="trow grand"><span>TỔNG CỘNG</span><span id="oGrand">0đ</span></div>
+          <div class="trow dep"><span>Thanh toán cọc (<span id="oDepP">50</span>%)</span><span id="oDep">0đ</span></div>
+          <div class="trow"><span>Còn lại khi bàn giao</span><strong id="oBal">0đ</strong></div>
+        </div>
+      </div>
+
+      <div class="sig">
+        <div><strong>ĐẠI DIỆN KHÁCH HÀNG</strong>(Ký &amp; ghi rõ họ tên)</div>
+        <div><strong>ĐẠI DIỆN ĐƠN VỊ BÁO GIÁ</strong>(Ký &amp; ghi rõ họ tên)</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('oDate').textContent = new Date().toLocaleDateString('vi-VN');
+    let items = [
+      { name: "Thiết kế Landing Page chuẩn điện thoại + tốc độ tải dưới 1 giây", qty: 1, unit: "Gói", price: 1900000 },
+      { name: "Tích hợp đặt lịch hẹn / máy tính dự toán tự động gửi Zalo", qty: 1, unit: "Tính năng", price: 1000000 },
+      { name: "Gắn tên miền riêng, cài SSL bảo mật & lưu trữ miễn phí 0đ/tháng", qty: 1, unit: "Tặng kèm", price: 0 }
+    ];
+    const PRESETS = {
+      web: items,
+      noithat: [
+        { name: "Thi công cải tạo sơn bả hoàn thiện nội thất", qty: 65, unit: "m²", price: 185000 },
+        { name: "Tủ bếp gỗ MDF An Cường chống ẩm kịch trần", qty: 4.5, unit: "md", price: 4800000 },
+        { name: "Lắp đặt sàn gỗ công nghiệp chống nước 12mm", qty: 50, unit: "m²", price: 360000 }
+      ],
+      nhakhoa: [
+        { name: "Khám tổng quát, chụp phim CT & lên phác đồ điều trị", qty: 1, unit: "Lần", price: 0 },
+        { name: "Tẩy trắng răng Laser Whitening kèm gel chống ê buốt", qty: 1, unit: "Gói", price: 1500000 },
+        { name: "Bọc răng sứ toàn sứ thẩm mỹ (bảo hành 10 năm)", qty: 4, unit: "Răng", price: 3500000 }
+      ]
+    };
+    let lastDepAmount = 0;
+
+    function fmt(n) { return Math.round(n || 0).toLocaleString('vi-VN') + 'đ'; }
+    function sync() {
+      oBiz.textContent = sBiz.value; oMeta.textContent = sMeta.value;
+      oType.textContent = sType.value; oCode.textContent = sCode.value;
+      oCust.textContent = sCust.value; oCustInfo.textContent = sCustInfo.value;
+      updateQR();
+    }
+    function render() {
+      tbody.innerHTML = items.map((x, i) => `
+        <tr>
+          <td><input value="${x.name.replace(/"/g,'&quot;')}" oninput="items[${i}].name=this.value" /></td>
+          <td><input class="num" type="number" step="any" value="${x.qty}" oninput="items[${i}].qty=Number(this.value);recalc()" /></td>
+          <td><input value="${x.unit}" oninput="items[${i}].unit=this.value" /></td>
+          <td><input class="num" type="number" step="1000" value="${x.price}" oninput="items[${i}].price=Number(this.value);recalc()" /></td>
+          <td class="num"><strong>${fmt(x.qty * x.price)}</strong></td>
+          <td class="no-print"><button style="border:none;background:none;color:#ef4444;cursor:pointer;font-weight:800" onclick="items.splice(${i},1);render()">×</button></td>
+        </tr>
+      `).join('');
+      recalc();
+    }
+    function addRow() { items.push({ name: "Hạng mục mới", qty: 1, unit: "Gói", price: 0 }); render(); }
+    function preset(k) { items = JSON.parse(JSON.stringify(PRESETS[k])); render(); }
+    function recalc() {
+      const sub = items.reduce((s, x) => s + (Number(x.qty) || 0) * (Number(x.price) || 0), 0);
+      const vatP = Number(sVat.value) || 0;
+      const depP = Number(sDep.value) || 0;
+      const vat = sub * vatP / 100;
+      const grand = sub + vat;
+      const dep = Math.round(grand * depP / 100);
+      lastDepAmount = dep > 0 ? dep : Math.round(grand);
+      document.querySelectorAll('#tbody tr').forEach((tr, i) => {
+        if (items[i]) tr.children[4].innerHTML = `<strong>${fmt(items[i].qty * items[i].price)}</strong>`;
+      });
+      oSub.textContent = fmt(sub); oVatP.textContent = vatP; oVat.textContent = fmt(vat);
+      oGrand.textContent = fmt(grand); oDepP.textContent = depP; oDep.textContent = fmt(dep);
+      oBal.textContent = fmt(grand - dep);
+      updateQR();
+    }
+    function updateQR() {
+      const bank = sBank.value;
+      const acc = sAcc.value.trim();
+      const accName = sAccName.value.trim();
+      const note = `TT ${sCode.value.trim()}`;
+      oBank.textContent = bank; oAcc.textContent = acc; oAccName.textContent = accName;
+      oQrAmt.textContent = fmt(lastDepAmount); oQrNote.textContent = note;
+      qrImg.src = `https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(acc)}-compact2.png?amount=${lastDepAmount}&addInfo=${encodeURIComponent(note)}&accountName=${encodeURIComponent(accName)}`;
+    }
+    function copyZaloText() {
+      const lines = items.map(x => `- ${x.name} (${x.qty} ${x.unit}): ${fmt(x.qty * x.price)}`).join('\n');
+      const txt = `[${sType.value} ${sCode.value}]\nKhách hàng: ${sCust.value}\n${lines}\nTổng cộng: ${oGrand.textContent}\nThanh toán cọc (${sDep.value}%): ${oDep.textContent}\nCK: ${sBank.value} - ${sAcc.value} (${sAccName.value}) | ND: TT ${sCode.value}`;
+      navigator.clipboard.writeText(txt);
+      alert('Đã sao chép bảng báo giá gọn đẹp để dán gửi Zalo!');
+    }
+    sync(); render();
+  </script>
+</body>
+</html>
+

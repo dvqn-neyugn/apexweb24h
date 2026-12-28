@@ -1,0 +1,336 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContractorPro — Instant Estimate &amp; Invoice PDF Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0f172a; --accent: #d97706; --bg: #f1f5f9; --border: #cbd5e1; --muted: #64748b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--navy); line-height: 1.5; }
+    .toolbar {
+      background: var(--navy); color: #fff; padding: 14px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .toolbar-title { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 10px; }
+    .badge { background: var(--accent); color: #0f172a; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none; padding: 9px 14px; border-radius: 9px; font-family: inherit;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .btn-gold { background: var(--accent); color: #0f172a; }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-dark { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-dark:hover { background: rgba(255,255,255,0.2); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 7px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; }
+    .btn-sm:hover { background: #f8fafc; border-color: var(--navy); }
+
+    .workspace { max-width: 1280px; margin: 24px auto; padding: 0 18px; display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start; }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .panel h3 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.86rem; background: #fff; color: var(--navy);
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+    /* Printable Sheet */
+    .sheet {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 36px 40px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .doc-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--navy); padding-bottom: 20px; margin-bottom: 22px; gap: 16px; }
+    .biz-name { font-size: 1.55rem; font-weight: 800; color: var(--navy); }
+    .biz-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; white-space: pre-line; }
+    .doc-type { text-align: right; }
+    .doc-type h1 { font-size: 1.7rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+    .doc-type div { font-size: 0.84rem; color: #475569; margin-top: 2px; }
+
+    .bill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; background: #f8fafc; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .bill-grid small { display: block; text-transform: uppercase; font-size: 0.7rem; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 4px; }
+    .bill-grid strong { display: block; font-size: 0.96rem; }
+    .bill-grid p { font-size: 0.84rem; color: #475569; white-space: pre-line; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 10px 10px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 8px 6px; vertical-align: middle; font-size: 0.86rem; }
+    td input { border-color: transparent; background: transparent; padding: 5px 6px; }
+    td input:hover, td input:focus { border-color: var(--border); background: #fff; outline: none; }
+    .num { text-align: right; }
+    .del-btn { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: 800; font-size: 1rem; padding: 2px 6px; }
+
+    .totals-wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; margin-top: 18px; align-items: start; }
+    .notes-box { font-size: 0.82rem; color: #475569; background: #f8fafc; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; white-space: pre-line; }
+    .totals { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+    .tot-row { display: flex; justify-content: space-between; padding: 9px 14px; font-size: 0.88rem; border-bottom: 1px solid #e2e8f0; }
+    .tot-row.grand { background: var(--navy); color: #fff; font-weight: 800; font-size: 1.05rem; border-bottom: none; }
+    .tot-row.deposit { background: #fffbeb; color: #92400e; font-weight: 800; border-bottom: none; }
+
+    .sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 34px; padding-top: 12px; }
+    .sig-line { border-top: 1px solid #94a3b8; padding-top: 6px; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+    .saved-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+    .saved-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; background: #f8fafc; padding: 6px 8px; border-radius: 7px; border: 1px solid #e2e8f0; }
+
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .workspace { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .sheet { border: none; box-shadow: none; padding: 0; border-radius: 0; }
+      td input { border: none !important; padding: 2px 0; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .tot-row.grand, .tot-row.deposit { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="background:#f59e0b;color:#0f172a;text-align:center;padding:7px 14px;font-size:0.82rem;font-weight:700;">🚀 Free Live Tool by ApexWeb 24H — Want the White-Label Offline Kit + 2 Websites ($29) or Custom Site ($390)? <a href="../index.html?lang=en" style="color:#0f172a;text-decoration:underline;margin-left:6px">Learn more →</a></div>
+  <div class="toolbar no-print">
+    <div class="toolbar-title">
+      <span>ContractorPro PDF Builder</span>
+      <span class="badge">OFFLINE • $0/MO</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-dark" onclick="saveQuote()">💾 Save Draft</button>
+      <button class="btn btn-dark" onclick="emailSummary()">✉ Email Quote Summary</button>
+      <button class="btn btn-gold" onclick="window.print()">🖨 Export / Print PDF</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <aside class="panel no-print">
+      <h3>1. Your Business</h3>
+      <div class="field"><label>Company Name</label><input id="inBiz" value="Summit Craft Remodeling LLC" oninput="sync()" /></div>
+      <div class="field"><label>Phone / Email / License #</label><textarea id="inBizMeta" rows="2" oninput="sync()">(555) 234-8910 • estimates@summitcraft.com
+Licensed &amp; Insured • Austin, TX</textarea></div>
+
+      <h3 style="margin-top:16px">2. Document &amp; Client</h3>
+      <div class="row2">
+        <div class="field">
+          <label>Type</label>
+          <select id="inType" onchange="sync()">
+            <option value="ESTIMATE">ESTIMATE</option>
+            <option value="PROPOSAL">PROPOSAL</option>
+            <option value="INVOICE">INVOICE</option>
+          </select>
+        </div>
+        <div class="field"><label>Doc #</label><input id="inDocNo" value="EST-2027-001" oninput="sync()" /></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Date</label><input type="date" id="inDate" oninput="sync()" /></div>
+        <div class="field"><label>Valid Until / Due</label><input type="date" id="inDue" oninput="sync()" /></div>
+      </div>
+      <div class="field"><label>Client Name</label><input id="inClient" value="Sarah &amp; Mark Jenkins" oninput="sync()" /></div>
+      <div class="field"><label>Client Address / Contact</label><textarea id="inClientMeta" rows="2" oninput="sync()">412 Oak Ridge Dr, Austin, TX
+sarah.jenkins@email.com • (555) 890-1122</textarea></div>
+
+      <h3 style="margin-top:16px">3. Tax, Deposit &amp; Quick Presets</h3>
+      <div class="row2">
+        <div class="field"><label>Tax (%)</label><input type="number" id="inTax" value="0" step="0.25" min="0" oninput="recalc()" /></div>
+        <div class="field"><label>Deposit Due (%)</label><input type="number" id="inDep" value="40" min="0" max="100" oninput="recalc()" /></div>
+      </div>
+      <div class="presets">
+        <button class="btn-sm" onclick="loadPreset('bath')">+ Bathroom Preset</button>
+        <button class="btn-sm" onclick="loadPreset('paint')">+ Painting Preset</button>
+        <button class="btn-sm" onclick="loadPreset('concrete')">+ Concrete Preset</button>
+        <button class="btn-sm" onclick="loadPreset('web')">+ Web Design Preset</button>
+      </div>
+      <div class="field"><label>Terms &amp; Warranty Notes</label><textarea id="inNotes" rows="3" oninput="sync()">• 40% deposit secures start date on our schedule.
+• Remaining balance due upon final walkthrough &amp; sign-off.
+• Includes 1-year workmanship warranty and full job-site cleanup.</textarea></div>
+
+      <h3 style="margin-top:14px">Saved Drafts (Local Browser)</h3>
+      <div class="saved-list" id="savedList"></div>
+    </aside>
+
+    <main class="sheet">
+      <div class="doc-head">
+        <div>
+          <div class="biz-name" id="outBiz">Summit Craft Remodeling LLC</div>
+          <div class="biz-meta" id="outBizMeta"></div>
+        </div>
+        <div class="doc-type">
+          <h1 id="outType">ESTIMATE</h1>
+          <div><strong>#</strong> <span id="outDocNo">EST-2027-001</span></div>
+          <div>Date: <span id="outDate"></span></div>
+          <div>Valid / Due: <span id="outDue"></span></div>
+        </div>
+      </div>
+
+      <div class="bill-grid">
+        <div>
+          <small>Prepared For</small>
+          <strong id="outClient">Sarah &amp; Mark Jenkins</strong>
+          <p id="outClientMeta"></p>
+        </div>
+        <div>
+          <small>Payment &amp; Schedule</small>
+          <strong>Direct Bank / Check / Zelle / Card</strong>
+          <p>Approve online or sign below to lock in materials &amp; crew scheduling.</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:48%">Scope / Line Item</th>
+            <th style="width:12%" class="num">Qty</th>
+            <th style="width:12%">Unit</th>
+            <th style="width:14%" class="num">Rate ($)</th>
+            <th style="width:14%" class="num">Amount</th>
+            <th class="no-print" style="width:32px"></th>
+          </tr>
+        </thead>
+        <tbody id="lineBody"></tbody>
+      </table>
+      <button class="btn-sm no-print" onclick="addRow()">+ Add Line Item</button>
+
+      <div class="totals-wrap">
+        <div class="notes-box">
+          <strong style="display:block;color:#0f172a;margin-bottom:4px">Terms, Scope &amp; Warranty</strong>
+          <span id="outNotes"></span>
+        </div>
+        <div class="totals">
+          <div class="tot-row"><span>Subtotal</span><strong id="outSub">$0.00</strong></div>
+          <div class="tot-row"><span>Tax (<span id="outTaxPct">0</span>%)</span><span id="outTax">$0.00</span></div>
+          <div class="tot-row grand"><span>Total</span><span id="outGrand">$0.00</span></div>
+          <div class="tot-row deposit"><span>Deposit Due (<span id="outDepPct">40</span>%)</span><span id="outDep">$0.00</span></div>
+          <div class="tot-row"><span>Balance on Completion</span><strong id="outBal">$0.00</strong></div>
+        </div>
+      </div>
+
+      <div class="sig-row">
+        <div class="sig-line"><span>Client Approval Signature</span><span>Date</span></div>
+        <div class="sig-line"><span>Contractor Signature</span><span>Date</span></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const today = new Date().toISOString().split('T')[0];
+    const in14 = new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0];
+    document.getElementById('inDate').value = today;
+    document.getElementById('inDue').value = in14;
+
+    let rows = [
+      { desc: "Demo existing tub surround, haul-away & subfloor inspection", qty: 1, unit: "job", rate: 1150 },
+      { desc: "Waterproofing membrane + custom porcelain tile walk-in shower", qty: 95, unit: "sq ft", rate: 34 },
+      { desc: "New 48\" vanity, quartz top, mirror & matte-black faucet install", qty: 1, unit: "set", rate: 1680 },
+      { desc: "Moisture-resistant drywall repair, prime & 2 coats bathroom paint", qty: 1, unit: "room", rate: 620 }
+    ];
+
+    const PRESETS = {
+      bath: rows,
+      paint: [
+        { desc: "Surface prep, masking, caulking & minor drywall patching", qty: 1, unit: "job", rate: 450 },
+        { desc: "Interior walls — 2 coats Sherwin-Williams Duration (low VOC)", qty: 1600, unit: "sq ft", rate: 1.95 },
+        { desc: "Baseboards, door frames & window trim (semi-gloss enamel)", qty: 1, unit: "pkg", rate: 780 }
+      ],
+      concrete: [
+        { desc: "Excavation, 4\" compacted gravel base & wooden formwork", qty: 450, unit: "sq ft", rate: 4.5 },
+        { desc: "4000 PSI fiber-reinforced concrete pour, rebar & broom finish", qty: 450, unit: "sq ft", rate: 9.25 },
+        { desc: "Control joint saw-cuts & penetrating concrete sealer", qty: 1, unit: "job", rate: 480 }
+      ],
+      web: [
+        { desc: "Mobile-first high-conversion website design & build (sub-second load)", qty: 1, unit: "site", rate: 250 },
+        { desc: "Interactive instant cost estimator + direct lead capture form", qty: 1, unit: "module", rate: 140 },
+        { desc: "Custom domain DNS connection, SSL setup & static edge hosting ($0/mo)", qty: 1, unit: "setup", rate: 0 }
+      ]
+    };
+
+    function fmt(n) { return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function sync() {
+      document.getElementById('outBiz').textContent = document.getElementById('inBiz').value;
+      document.getElementById('outBizMeta').textContent = document.getElementById('inBizMeta').value;
+      document.getElementById('outType').textContent = document.getElementById('inType').value;
+      document.getElementById('outDocNo').textContent = document.getElementById('inDocNo').value;
+      document.getElementById('outDate').textContent = document.getElementById('inDate').value;
+      document.getElementById('outDue').textContent = document.getElementById('inDue').value;
+      document.getElementById('outClient').textContent = document.getElementById('inClient').value;
+      document.getElementById('outClientMeta').textContent = document.getElementById('inClientMeta').value;
+      document.getElementById('outNotes').textContent = document.getElementById('inNotes').value;
+    }
+    function renderRows() {
+      const tb = document.getElementById('lineBody');
+      tb.innerHTML = rows.map((r, i) => `
+        <tr>
+          <td><input value="${r.desc.replace(/"/g, '&quot;')}" oninput="rows[${i}].desc=this.value" /></td>
+          <td><input class="num" type="number" step="any" value="${r.qty}" oninput="rows[${i}].qty=Number(this.value);recalc()" /></td>
+          <td><input value="${r.unit}" oninput="rows[${i}].unit=this.value" /></td>
+          <td><input class="num" type="number" step="any" value="${r.rate}" oninput="rows[${i}].rate=Number(this.value);recalc()" /></td>
+          <td class="num"><strong>${fmt(r.qty * r.rate)}</strong></td>
+          <td class="no-print"><button class="del-btn" onclick="delRow(${i})">×</button></td>
+        </tr>
+      `).join('');
+      recalc();
+    }
+    function addRow() { rows.push({ desc: "New scope item", qty: 1, unit: "ea", rate: 0 }); renderRows(); }
+    function delRow(i) { rows.splice(i, 1); renderRows(); }
+    function loadPreset(k) { rows = JSON.parse(JSON.stringify(PRESETS[k])); renderRows(); }
+    function recalc() {
+      const sub = rows.reduce((s, r) => s + (Number(r.qty) || 0) * (Number(r.rate) || 0), 0);
+      const taxPct = Number(document.getElementById('inTax').value) || 0;
+      const depPct = Number(document.getElementById('inDep').value) || 0;
+      const tax = sub * (taxPct / 100);
+      const grand = sub + tax;
+      const dep = grand * (depPct / 100);
+      document.querySelectorAll('#lineBody tr').forEach((tr, i) => {
+        if (rows[i]) tr.children[4].innerHTML = `<strong>${fmt(rows[i].qty * rows[i].rate)}</strong>`;
+      });
+      document.getElementById('outSub').textContent = fmt(sub);
+      document.getElementById('outTaxPct').textContent = taxPct;
+      document.getElementById('outTax').textContent = fmt(tax);
+      document.getElementById('outGrand').textContent = fmt(grand);
+      document.getElementById('outDepPct').textContent = depPct;
+      document.getElementById('outDep').textContent = fmt(dep);
+      document.getElementById('outBal').textContent = fmt(grand - dep);
+    }
+    function emailSummary() {
+      const doc = document.getElementById('inDocNo').value;
+      const biz = document.getElementById('inBiz').value;
+      const tot = document.getElementById('outGrand').textContent;
+      const dep = document.getElementById('outDep').textContent;
+      const items = rows.map(r => `- ${r.desc} (${r.qty} ${r.unit}): ${fmt(r.qty * r.rate)}`).join('\n');
+      const subj = encodeURIComponent(`${document.getElementById('inType').value} ${doc} from ${biz}`);
+      const body = encodeURIComponent(`Hi ${document.getElementById('inClient').value},\n\nHere is your ${document.getElementById('inType').value.toLowerCase()} summary:\n\n${items}\n\nTotal: ${tot}\nDeposit to schedule: ${dep}\n\nReply to approve or request any tweaks.\n\nBest,\n${biz}`);
+      window.location.href = `mailto:?subject=${subj}&body=${body}`;
+    }
+    function saveQuote() {
+      const list = JSON.parse(localStorage.getItem('cp_quotes') || '[]');
+      list.unshift({
+        id: Date.now(), docNo: document.getElementById('inDocNo').value,
+        client: document.getElementById('inClient').value, total: document.getElementById('outGrand').textContent,
+        state: {
+          inBiz: inBiz.value, inBizMeta: inBizMeta.value, inType: inType.value, inDocNo: inDocNo.value,
+          inClient: inClient.value, inClientMeta: inClientMeta.value, inTax: inTax.value, inDep: inDep.value, inNotes: inNotes.value, rows
+        }
+      });
+      localStorage.setItem('cp_quotes', JSON.stringify(list.slice(0, 12)));
+      renderSaved();
+    }
+    function loadSaved(idx) {
+      const list = JSON.parse(localStorage.getItem('cp_quotes') || '[]');
+      const s = list[idx]?.state; if (!s) return;
+      ['inBiz','inBizMeta','inType','inDocNo','inClient','inClientMeta','inTax','inDep','inNotes'].forEach(k => document.getElementById(k).value = s[k]);
+      rows = s.rows; sync(); renderRows();
+    }
+    function renderSaved() {
+      const list = JSON.parse(localStorage.getItem('cp_quotes') || '[]');
+      document.getElementById('savedList').innerHTML = list.length
+        ? list.map((x, i) => `<div class="saved-item"><span><strong>${x.docNo}</strong> — ${x.client} (${x.total})</span><button class="btn-sm" onclick="loadSaved(${i})">Load</button></div>`).join('')
+        : '<div style="font-size:0.78rem;color:#64748b">No saved drafts yet. Click "Save Draft" anytime.</div>';
+    }
+    sync(); renderRows(); renderSaved();
+  </script>
+</body>
+</html>
+

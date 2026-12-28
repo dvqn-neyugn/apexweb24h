@@ -2,6 +2,8 @@ PLAYBOOK.md
 generate-client-demo.ps1
 leads/
 templates/
+products/
+dashboard.html
 *.log
 .DS_Store
 Thumbs.db
